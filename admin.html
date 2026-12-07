@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Unique Nation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg:#faf8f5; --bg-alt:#fffdfa; --surface:#fff; --text:#1a1a1a;
+            --text-muted:#6b6b6b; --text-soft:#949494;
+            --border:#eae5dd; --border-strong:#d8d2c8;
+            --accent:#3a3028; --gold:#c99a4a;
+            --header-bg:rgba(250,248,245,0.88);
+            --shadow:0 1px 3px rgba(120,100,70,0.04),0 8px 24px -12px rgba(120,100,70,0.10);
+        }
+        body.dark {
+            --bg:#14130f; --bg-alt:#1b1a16; --surface:#201f1a; --text:#ebe8e1;
+            --text-muted:#a09d95; --text-soft:#706d66;
+            --border:#302e28; --border-strong:#403d36;
+            --accent:#d8d0c0; --gold:#d8b078;
+            --header-bg:rgba(20,19,15,0.88);
+            --shadow:0 1px 3px rgba(0,0,0,0.3),0 8px 24px -12px rgba(0,0,0,0.4);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s;min-height:100vh;}
+        :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+        .container{max-width:1180px;margin:0 auto;padding:0 2rem;}
+        h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:-.01em;}
+        .eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:block;}
+
+        header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .4s,border .4s;}
+        nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;gap:1.5rem;}
+        .logo{display:flex;align-items:center;gap:.75rem;color:var(--text);text-decoration:none;}
+        .logo-mark{width:38px;height:38px;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;border-radius:2px;}
+        .logo-text{display:flex;flex-direction:column;line-height:1.15;}
+        .logo-text .main{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;}
+        .logo-text .sub{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--text-soft);margin-top:.15rem;}
+        .header-right{display:flex;align-items:center;gap:1rem;}
+        .back-link{font-size:.82rem;color:var(--text-muted);text-decoration:none;padding:.4rem .8rem;transition:color .2s;}
+        .back-link:hover{color:var(--text);}
+        .theme-toggle{background:none;border:1px solid var(--border-strong);width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.85rem;transition:all .25s;}
+        .theme-toggle:hover{border-color:var(--text);color:var(--text);}
+
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:2px;font-size:.82rem;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:all .25s;border:none;cursor:pointer;font-family:'Inter',sans-serif;}
+        .btn-primary{background:var(--text);color:var(--bg);}
+        .btn-primary:hover{background:var(--accent);}
+        .btn-outline{background:transparent;border:1px solid var(--border-strong);color:var(--text);}
+        .btn-outline:hover{border-color:var(--text);}
+        .btn-danger{background:#b91c1c;color:#fff;padding:.4rem .9rem;font-size:.75rem;border-radius:2px;}
+        .btn-danger:hover{background:#991b1b;}
+        .btn-sm{padding:.4rem .9rem;font-size:.75rem;}
+
+        .form-group{margin-bottom:1.2rem;}
+        .form-group label{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);font-weight:600;margin-bottom:.4rem;}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:.75rem .9rem;border:1px solid var(--border);border-radius:2px;font-family:'Inter',sans-serif;font-size:.9rem;background:var(--bg-alt);color:var(--text);transition:border .2s;}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--text);}
+        .form-group textarea{resize:vertical;min-height:80px;}
+        .form-group .hint{font-size:.72rem;color:var(--text-soft);margin-top:.3rem;}
+
+        .admin-login-box{max-width:420px;margin:5rem auto;background:var(--surface);border:1px solid var(--border);padding:3rem 2.5rem;box-shadow:var(--shadow);}
+        .admin-login-box h2{font-size:1.6rem;margin-bottom:.4rem;}
+        .admin-login-box p{color:var(--text-muted);font-size:.88rem;margin-bottom:2rem;}
+        .admin-login-box .lock{width:50px;height:50px;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.5rem;}
+
+        .admin-dashboard{padding:3rem 0 4rem;}
+        .admin-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+        .admin-header h2{font-size:2.2rem;}
+        .admin-header p{color:var(--text-muted);font-size:.9rem;margin-top:.3rem;}
+
+        .admin-tabs{display:flex;gap:0;flex-wrap:wrap;margin-bottom:2.5rem;border-bottom:1px solid var(--border);}
+        .admin-tab{background:none;border:none;padding:.85rem 1.4rem;font-size:.82rem;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;position:relative;border-bottom:2px solid transparent;margin-bottom:-1px;}
+        .admin-tab:hover{color:var(--text);}
+        .admin-tab.active{color:var(--text);border-bottom-color:var(--gold);}
+        .admin-tab .dot{display:inline-block;width:6px;height:6px;background:#b91c1c;border-radius:50%;margin-left:6px;vertical-align:middle;}
+        .admin-panel{display:none;animation:fadeIn .35s ease;}
+        .admin-panel.active{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+        .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2.5rem;}
+        .stat-card{background:var(--surface);border:1px solid var(--border);padding:1.4rem 1.6rem;}
+        .stat-card .lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);font-weight:600;margin-bottom:.4rem;}
+        .stat-card .val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;line-height:1;}
+
+        .card-box{background:var(--surface);border:1px solid var(--border);padding:2rem;margin-bottom:1.5rem;}
+        .card-box h3{font-size:1.1rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;}
+        .card-box h3 .num{font-family:'Inter',sans-serif;font-size:.72rem;color:var(--gold);letter-spacing:.1em;font-weight:600;}
+
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+        .form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+
+        .data-table-wrap{background:var(--surface);border:1px solid var(--border);overflow:hidden;margin-bottom:1.5rem;}
+        .data-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+        .data-table th{text-align:left;padding:.9rem 1.2rem;background:var(--bg-alt);font-weight:600;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);border-bottom:1px solid var(--border);}
+        .data-table td{padding:1rem 1.2rem;border-top:1px solid var(--border);vertical-align:middle;}
+        .data-table tr:hover td{background:var(--bg-alt);}
+        .data-table tr.unread td{background:rgba(201,154,74,.05);}
+        .empty-state{padding:2.5rem;text-align:center;color:var(--text-soft);font-size:.88rem;}
+
+        .thumb{width:56px;height:40px;object-fit:cover;border:1px solid var(--border);background:var(--bg-alt);}
+        .thumb-placeholder{width:56px;height:40px;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-soft);font-size:.65rem;}
+
+        .msg-preview{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted);}
+        .unread-badge{display:inline-block;background:var(--gold);color:#fff;font-size:.6rem;font-weight:700;padding:.12rem .5rem;border-radius:2px;margin-left:.4rem;letter-spacing:.05em;text-transform:uppercase;}
+        .btn-view{background:none;border:1px solid var(--border-strong);color:var(--text);padding:.35rem .8rem;font-size:.72rem;font-weight:500;cursor:pointer;border-radius:2px;font-family:'Inter',sans-serif;transition:all .2s;}
+        .btn-view:hover{border-color:var(--text);background:var(--bg-alt);}
+        .actions{display:flex;gap:.4rem;align-items:center;}
+
+        .visitor-badge{display:inline-block;font-size:.68rem;font-weight:600;padding:.18rem .6rem;border-radius:2px;background:rgba(201,154,74,.12);color:var(--gold);letter-spacing:.04em;text-transform:uppercase;}
+        .tag{display:inline-block;font-size:.7rem;font-weight:500;padding:.2rem .6rem;border:1px solid var(--border);color:var(--text-muted);}
+
+        .repeat-row{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.9rem;padding:1rem;border:1px solid var(--border);background:var(--bg-alt);}
+        .repeat-row .fields{flex:1;display:grid;gap:.6rem;}
+        .repeat-row .fields input,.repeat-row .fields textarea,.repeat-row .fields select{width:100%;padding:.55rem .8rem;border:1px solid var(--border);border-radius:2px;font-family:'Inter',sans-serif;font-size:.82rem;background:var(--surface);color:var(--text);}
+        .repeat-row .fields textarea{min-height:60px;resize:vertical;}
+        .repeat-row .remove-btn{background:none;border:1px solid var(--border-strong);color:#b91c1c;width:32px;height:32px;cursor:pointer;font-size:.8rem;flex-shrink:0;border-radius:2px;transition:all .2s;}
+        .repeat-row .remove-btn:hover{border-color:#b91c1c;background:rgba(185,28,28,.05);}
+        .add-btn{background:none;border:1px dashed var(--border-strong);padding:.7rem;width:100%;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--text-muted);font-family:'Inter',sans-serif;transition:all .2s;border-radius:2px;}
+        .add-btn:hover{border-color:var(--text);color:var(--text);}
+
+        .image-picker{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;}
+        .image-preview{width:140px;height:180px;border:1px solid var(--border);background:var(--bg-alt);object-fit:cover;flex-shrink:0;}
+        .image-preview.wide{width:200px;height:125px;}
+        .image-preview-placeholder{width:140px;height:180px;border:1px dashed var(--border-strong);background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--text-soft);text-align:center;padding:.5rem;flex-shrink:0;}
+        .image-preview-placeholder.wide{width:200px;height:125px;}
+        .image-controls{flex:1;min-width:200px;display:flex;flex-direction:column;gap:.6rem;}
+        .file-label{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border:1px solid var(--border-strong);background:none;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s;color:var(--text);border-radius:2px;width:fit-content;}
+        .file-label:hover{border-color:var(--text);background:var(--bg-alt);}
+        .file-label input{display:none;}
+
+        .case-editor{border:1px solid var(--border);padding:1.2rem;background:var(--bg-alt);margin-top:1rem;}
+        .case-editor h4{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;font-weight:600;}
+
+        .modal-overlay{position:fixed;inset:0;background:rgba(26,26,26,.7);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:1.5rem;opacity:0;transition:opacity .3s;}
+        .modal-overlay.open{display:flex;opacity:1;}
+        .modal{background:var(--surface);border:1px solid var(--border);max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:2.2rem;box-shadow:var(--shadow);transform:translateY(20px);transition:transform .35s;}
+        .modal-overlay.open .modal{transform:translateY(0);}
+        .modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+        .modal-header h3{font-size:1.3rem;}
+        .modal-close{background:none;border:1px solid var(--border-strong);width:34px;height:34px;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;justify-content:center;transition:all .2s;border-radius:2px;}
+        .modal-close:hover{border-color:var(--text);color:var(--text);}
+        .modal-meta{display:grid;gap:.6rem;margin-bottom:1.2rem;}
+        .modal-meta-item{display:flex;gap:.8rem;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--border);}
+        .modal-meta-item .lbl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:600;min-width:70px;}
+        .modal-body{font-size:.92rem;line-height:1.75;color:var(--text);padding:1.2rem 0;white-space:pre-wrap;word-wrap:break-word;}
+        .modal-footer{display:flex;gap:.6rem;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+
+        .toast{position:fixed;bottom:2rem;right:2rem;background:var(--text);color:var(--bg);padding:.9rem 1.6rem;font-size:.85rem;font-weight:500;transform:translateY(150%);transition:transform .4s cubic-bezier(.68,-.55,.265,1.55);z-index:999;box-shadow:var(--shadow);}
+        .toast.show{transform:translateY(0);}
+
+        footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:2rem;}
+        footer p{font-size:.8rem;color:var(--text-soft);font-weight:300;}
+
+        @media (max-width:800px){
+            .form-row,.form-row-3{grid-template-columns:1fr;}
+            .admin-login-box{padding:2rem;margin:3rem auto;}
+            .admin-header h2{font-size:1.7rem;}
+            .modal{padding:1.6rem;}
+        }
+        @media (max-width:600px){
+            .container{padding:0 1.5rem;}
+            .logo-text .sub{display:none;}
+            .logo-mark{width:34px;height:34px;font-size:.95rem;}
+            .logo-text .main{font-size:1rem;}
+            .data-table{font-size:.78rem;}
+            .data-table th,.data-table td{padding:.7rem .8rem;}
+            .msg-preview{max-width:100px;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <div class="logo-mark">U</div>
+                <div class="logo-text"><span class="main">Unique Nation</span><span class="sub">Admin</span></div>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="back-link"><i class="fas fa-arrow-left" style="margin-right:5px;"></i>Site</a>
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i><i class="fas fa-sun" style="display:none;"></i></button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div id="adminLoginView">
+        <div class="container">
+            <div class="admin-login-box">
+                <div class="lock"><i class="fas fa-lock"></i></div>
+                <h2>Admin access</h2>
+                <p>Sign in to manage content, projects, and messages.</p>
+                <form onsubmit="handleAdminLogin(event)">
+                    <div class="form-group"><label>Username</label><input type="text" id="adminUser" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="adminPass" required></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem;">Sign in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminDashboardView" style="display:none;">
+        <div class="container">
+            <div class="admin-dashboard">
+                <div class="admin-header">
+                    <div><span class="eyebrow">Administration</span><h2>Dashboard</h2><p>Edit every part of your site. Changes save instantly.</p></div>
+                    <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="resetAllContent()"><i class="fas fa-rotate-left"></i>Reset</button>
+                        <button class="btn btn-outline btn-sm" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i>Logout</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card"><div class="lbl">Total Visits</div><div class="val" id="statVisitors">0</div></div>
+                    <div class="stat-card"><div class="lbl">Projects</div><div class="val" id="statProjects">0</div></div>
+                    <div class="stat-card"><div class="lbl">Messages</div><div class="val" id="statMessages">0</div></div>
+                    <div class="stat-card"><div class="lbl">Unread</div><div class="val" id="statUnread">0</div></div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchTab('branding',this)">Branding</button>
+                    <button class="admin-tab" onclick="switchTab('home',this)">Home</button>
+                    <button class="admin-tab" onclick="switchTab('about',this)">About</button>
+                    <button class="admin-tab" onclick="switchTab('projects',this)">Projects</button>
+                    <button class="admin-tab" onclick="switchTab('contact',this)">Contact</button>
+                    <button class="admin-tab" onclick="switchTab('messages',this)">Messages <span id="msgDot"></span></button>
+                    <button class="admin-tab" onclick="switchTab('visitors',this)">Visitors</button>
+                </div>
+
+                <!-- BRANDING -->
+                <div id="adminPanel-branding" class="admin-panel active">
+                    <div class="card-box">
+                        <h3><span class="num">01</span> Site Identity</h3>
+                        <div class="form-row-3">
+                            <div class="form-group"><label>Logo Mark (1–2 chars)</label><input type="text" id="f-logoMark" maxlength="2"></div>
+                            <div class="form-group"><label>Logo Main</label><input type="text" id="f-logoMain"></div>
+                            <div class="form-group"><label>Logo Sub</label><input type="text" id="f-logoSub"></div>
+                        </div>
+                        <div class="form-group"><label>Footer Text (HTML allowed)</label><textarea id="f-footerText"></textarea></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveBranding()">Save</button>
+                    </div>
+                </div>
+
+                <!-- HOME -->
+                <div id="adminPanel-home" class="admin-panel">
+                    <div class="card-box">
+                        <h3><span class="num">01</span> Hero Section</h3>
+                        <div class="form-group"><label>Badge</label><input type="text" id="f-heroBadge"></div>
+                        <div class="form-group"><label>Title (HTML allowed)</label><input type="text" id="f-heroTitle"></div>
+                        <div class="form-group"><label>Intro (HTML allowed)</label><textarea id="f-heroIntro"></textarea></div>
+                        <div class="form-group"><label>Typing Phrases (comma-separated)</label><input type="text" id="f-heroPhrases"></div>
+                        <div class="form-group"><label>"Currently" Status Line</label><input type="text" id="f-heroStatus" placeholder="e.g., Available for freelance projects"><div class="hint">Shown as a small pill below the typing line. Leave empty to hide.</div></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveHome()">Save Hero</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">02</span> CV / Résumé</h3>
+                        <div class="image-picker">
+                            <div class="image-controls">
+                                <label class="file-label"><i class="fas fa-upload"></i> Upload CV (PDF)<input type="file" accept="application/pdf" onchange="handleCVUpload(event)"></label>
+                                <div class="form-group" style="margin:0;"><label>Or paste CV URL</label><input type="text" id="f-cvUrl" placeholder="https://..."></div>
+                                <div class="hint">Shown as a "Download CV" button in the hero. Recommended under 3MB.</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" style="margin-top:1rem;" onclick="saveCV()">Save CV</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">03</span> Profile Photo</h3>
+                        <div class="image-picker">
+                            <div id="heroImagePreview"></div>
+                            <div class="image-controls">
+                                <label class="file-label"><i class="fas fa-upload"></i> Upload photo<input type="file" accept="image/*" onchange="handleHeroImageUpload(event)"></label>
+                                <div class="form-group" style="margin:0;"><label>Or paste image URL</label><input type="text" id="f-heroImage" placeholder="https://..."></div>
+                                <button class="btn btn-outline btn-sm" onclick="clearHeroImage()">Remove photo</button>
+                                <div class="hint">Portrait orientation (4:5 or 1:1), at least 800px wide. The photo fills the blob shape.</div>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-top:1.5rem;">
+                            <div class="form-group"><label>Caption Name</label><input type="text" id="f-heroImageName"></div>
+                            <div class="form-group"><label>Caption Role</label><input type="text" id="f-heroImageRole"></div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="saveHeroImage()">Save Photo</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">04</span> Services Header</h3>
+                        <div class="form-group"><label>Eyebrow Label</label><input type="text" id="f-servicesEyebrow"></div>
+                        <div class="form-group"><label>Title</label><input type="text" id="f-servicesTitle"></div>
+                        <div class="form-group"><label>Subtitle</label><input type="text" id="f-servicesSubtitle"></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveServicesHeader()">Save Header</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">05</span> Service Cards</h3>
+                        <div id="servicesEditor"></div>
+                        <button class="add-btn" onclick="addService()">+ Add service card</button>
+                        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="saveServices()">Save Services</button></div>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">06</span> Testimonials</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label>Section Title</label><input type="text" id="f-testimonialsTitle"></div>
+                            <div class="form-group"><label>Section Subtitle</label><input type="text" id="f-testimonialsSubtitle"></div>
+                        </div>
+                        <div id="testimonialsEditor"></div>
+                        <button class="add-btn" onclick="addTestimonial()">+ Add testimonial</button>
+                        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="saveTestimonials()">Save Testimonials</button></div>
+                    </div>
+                </div>
+
+                <!-- ABOUT -->
+                <div id="adminPanel-about" class="admin-panel">
+                    <div class="card-box">
+                        <h3><span class="num">01</span> About Header</h3>
+                        <div class="form-group"><label>Title</label><input type="text" id="f-aboutTitle"></div>
+                        <div class="form-group"><label>Subtitle</label><input type="text" id="f-aboutSubtitle"></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveAboutHeader()">Save Header</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">02</span> About Paragraphs</h3>
+                        <div id="paragraphsEditor"></div>
+                        <button class="add-btn" onclick="addParagraph()">+ Add paragraph</button>
+                        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="saveParagraphs()">Save Paragraphs</button></div>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">03</span> Skills</h3>
+                        <div class="form-group"><label>Skills (comma-separated)</label><input type="text" id="f-skills"></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveSkills()">Save Skills</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">04</span> Stats</h3>
+                        <div id="statsEditor"></div>
+                        <button class="add-btn" onclick="addStat()">+ Add stat</button>
+                        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="saveStats()">Save Stats</button></div>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">05</span> Timeline</h3>
+                        <div id="timelineEditor"></div>
+                        <button class="add-btn" onclick="addTimeline()">+ Add entry</button>
+                        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="saveTimeline()">Save Timeline</button></div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS -->
+                <div id="adminPanel-projects" class="admin-panel">
+                    <div class="card-box">
+                        <h3><span class="num">01</span> Projects Header</h3>
+                        <div class="form-group"><label>Title</label><input type="text" id="f-projectsTitle"></div>
+                        <div class="form-group"><label>Subtitle</label><input type="text" id="f-projectsSubtitle"></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveProjectsHeader()">Save Header</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">02</span> Add Project</h3>
+                        <form onsubmit="handleAddProject(event)">
+                            <div class="form-row">
+                                <div class="form-group"><label>Title</label><input type="text" id="projTitle" required></div>
+                                <div class="form-group"><label>Category</label><select id="projTag"><option>Web Design</option><option>Web Dev</option><option>Graphic Design</option><option>Game Dev</option><option>App Dev</option><option>3D & Visual</option></select></div>
+                            </div>
+                            <div class="form-group"><label>Short Description</label><textarea id="projDesc" required></textarea></div>
+                            <div class="form-group"><label>Image Alt Text (for accessibility)</label><input type="text" id="projAlt" placeholder="Describe the image for screen readers"></div>
+                            <div class="form-group">
+                                <label>Project Image</label>
+                                <div class="image-picker">
+                                    <div id="newProjPreview"><div class="image-preview-placeholder wide">No image</div></div>
+                                    <div class="image-controls">
+                                        <label class="file-label"><i class="fas fa-upload"></i> Upload image<input type="file" accept="image/*" onchange="handleNewProjectImage(event)"></label>
+                                        <div class="form-group" style="margin:0;"><label>Or paste image URL</label><input type="text" id="projImageUrl" placeholder="https://..." oninput="previewNewProjectImage()"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="case-editor">
+                                <h4>Case Study (optional)</h4>
+                                <div class="form-group"><label>The Problem</label><textarea id="projCaseProblem" placeholder="What problem did this project solve?"></textarea></div>
+                                <div class="form-group"><label>My Role</label><textarea id="projCaseRole" placeholder="What was your role?"></textarea></div>
+                                <div class="form-group"><label>Process</label><textarea id="projCaseProcess" placeholder="How did you approach it?"></textarea></div>
+                                <div class="form-group" style="margin:0;"><label>Outcome</label><textarea id="projCaseOutcome" placeholder="What was the result?"></textarea></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm" style="margin-top:1.2rem;">Add project</button>
+                        </form>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">03</span> Existing Projects</h3>
+                        <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Actions</th></tr></thead><tbody id="adminProjectsBody"></tbody></table></div>
+                    </div>
+                </div>
+
+                <!-- CONTACT -->
+                <div id="adminPanel-contact" class="admin-panel">
+                    <div class="card-box">
+                        <h3><span class="num">01</span> Contact Header</h3>
+                        <div class="form-group"><label>Title</label><input type="text" id="f-contactTitle"></div>
+                        <div class="form-group"><label>Subtitle</label><input type="text" id="f-contactSubtitle"></div>
+                        <button class="btn btn-primary btn-sm" onclick="saveContactHeader()">Save Header</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">02</span> Contact Details</h3>
+                        <div class="form-group"><label>Heading</label><input type="text" id="f-contactHeading"></div>
+                        <div class="form-group"><label>Description</label><textarea id="f-contactText"></textarea></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Email</label><input type="text" id="f-contactEmail"></div>
+                            <div class="form-group"><label>Location</label><input type="text" id="f-contactLocation"></div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="saveContactDetails()">Save Contact</button>
+                    </div>
+                    <div class="card-box">
+                        <h3><span class="num">03</span> Social Links</h3>
+                        <div id="socialsEditor"></div>
+                        <button class="add-btn" onclick="addSocial()">+ Add social link</button>
+                        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="saveSocials()">Save Social Links</button></div>
+                        <div class="hint" style="margin-top:.6rem;">Label + URL. E.g., "GitHub" and "https://github.com/you".</div>
+                    </div>
+                </div>
+
+                <!-- MESSAGES -->
+                <div id="adminPanel-messages" class="admin-panel">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+                        <span class="eyebrow" style="margin:0;">Inbox</span>
+                        <button class="btn btn-outline btn-sm" onclick="markAllRead()">Mark all read</button>
+                    </div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>From</th><th>Email</th><th>Preview</th><th>Date</th><th>Actions</th></tr></thead><tbody id="adminMessagesBody"></tbody></table></div>
+                </div>
+
+                <!-- VISITORS -->
+                <div id="adminPanel-visitors" class="admin-panel">
+                    <span class="eyebrow">Recent Visitors</span>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Time</th><th>Page</th><th>Browser</th><th>Status</th></tr></thead><tbody id="adminVisitorsBody"></tbody></table></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer><div class="container"><p>© 2025 Unique Nation — Admin console</p></div></footer>
+
+<div class="modal-overlay" id="messageModal">
+    <div class="modal">
+        <div class="modal-header"><h3>Message</h3><button class="modal-close" onclick="closeMessageModal()"><i class="fas fa-times"></i></button></div>
+        <div class="modal-meta">
+            <div class="modal-meta-item"><span class="lbl">From</span><span id="modalSender"></span></div>
+            <div class="modal-meta-item"><span class="lbl">Email</span><span id="modalEmail"></span></div>
+            <div class="modal-meta-item"><span class="lbl">Date</span><span id="modalDate"></span></div>
+        </div>
+        <div class="modal-body" id="modalMessage"></div>
+        <div class="modal-footer">
+            <button class="btn btn-primary btn-sm" onclick="replyToMessage()"><i class="fas fa-reply"></i>Reply</button>
+            <button class="btn btn-danger" onclick="deleteCurrentMessage()"><i class="fas fa-trash"></i>Delete</button>
+            <button class="btn btn-outline btn-sm" onclick="closeMessageModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastText">Done</span></div>
+
+<script>
+const DEFAULT_CONTENT = {
+    logoMark: 'U', logoMain: 'Unique Nation', logoSub: 'Design & Code',
+    heroBadge: 'Web Designer & Developer',
+    heroTitle: 'I design and build <em>digital products</em> that matter.',
+    heroIntro: "I'm Unique Joseph Onyekachi — a developer and designer crafting thoughtful websites, applications, and interactive experiences with precision and intent.",
+    heroImage: '', heroImageName: 'Unique Joseph', heroImageRole: 'Designer & Developer',
+    heroPhrases: ['Web Design', 'Application Development', 'Game Development', 'Brand Identity', 'UI/UX'],
+    heroStatus: 'Available for freelance projects',
+    cvUrl: '',
+    servicesEyebrow: 'Disciplines', servicesTitle: 'What I do',
+    servicesSubtitle: 'A focused practice spanning design, development, and interactive media.',
+    services: [
+        { title: 'Web Development', desc: 'Fast, accessible, well-engineered websites built with modern tooling — from marketing sites to full-stack applications.', tags: 'HTML, CSS, JavaScript, React, Node' },
+        { title: 'Web & UI Design', desc: 'Clean, considered interfaces with a strong typographic foundation. Every layout and interaction is designed with purpose.', tags: 'UI Design, UX, Figma, Prototyping' },
+        { title: 'Graphic Design', desc: 'Brand identities, editorial layouts, and visual systems that communicate clearly and hold up over time.', tags: 'Branding, Typography, Print' },
+        { title: 'Game Development', desc: 'Interactive experiences and small games built with an emphasis on feel, mechanics, and restrained aesthetics.', tags: 'Unity, Canvas, Game Design' },
+        { title: 'Application Development', desc: 'Cross-platform applications with clean architecture and interfaces that feel native on every device.', tags: 'Flutter, React Native, Firebase' },
+        { title: '3D & Visual Work', desc: 'Low-poly modelling, texturing, and rendering for games, products, and visual experiments.', tags: 'Blender, Low-poly, Rendering' }
+    ],
+    testimonialsTitle: 'What people say',
+    testimonialsSubtitle: "A few words from people I've worked with.",
+    testimonials: [
+        { name: 'Adaeze Okafor', role: 'Founder, Studio Meridian', quote: 'Unique delivered a site that exceeded our expectations — clean, fast, and genuinely thoughtful about our brand. Working with him was effortless.' },
+        { name: 'Marcus Chen', role: 'Product Lead, Loop Labs', quote: 'Rare to find a developer with this much design sensibility. The interface he built feels considered at every level.' }
+    ],
+    aboutTitle: 'A developer with an eye for design.',
+    aboutSubtitle: 'Turning ideas into considered, polished digital products.',
+    aboutParagraphs: [
+        "I'm <strong>Unique Joseph Onyekachi</strong>, a software developer and designer based in Nigeria. My work sits at the intersection of engineering and design — I care as much about how something feels as how it works.",
+        "Over the past few years I've built websites, applications, and interactive experiences for a range of projects. I approach each one the same way: understand the problem, reduce it to what matters, and execute with care.",
+        "When I'm not working, I'm usually studying typography, reading about product design, or experimenting with game engines and 3D tools."
+    ],
+    skills: ['Web Development', 'UI/UX Design', 'Frontend Engineering', 'Graphic Design', 'Game Development', 'App Development'],
+    stats: [
+        { number: '5+', label: 'Projects shipped' },
+        { number: '2+', label: 'Years of practice' },
+        { number: '100%', label: 'Commitment' }
+    ],
+    timeline: [
+        { date: '2024 — Present', title: 'Independent Designer & Developer', desc: 'Building websites, brand identities, and digital products for clients across a range of industries.' },
+        { date: '2023 — 2024', title: 'Interactive & Game Development', desc: 'Explored game design and interactive experiences — building browser-based games and prototypes.' },
+        { date: '2022 — 2023', title: 'Beginning of the Craft', desc: 'Started with web development and design, developing a strong foundation in frontend engineering and visual design.' }
+    ],
+    projectsTitle: 'Projects',
+    projectsSubtitle: 'A selection of design, development, and interactive work.',
+    contactTitle: "Let's work together.",
+    contactSubtitle: "I'm open to freelance work, collaborations, and thoughtful conversations.",
+    contactHeading: 'Get in touch',
+    contactText: "The best way to reach me is by email. I'll respond within a couple of days.",
+    contactEmail: 'unique.joseph@example.com',
+    contactLocation: 'Nigeria · Remote worldwide',
+    socials: [
+        { label: 'GitHub', url: '#' }, { label: 'LinkedIn', url: '#' }, { label: 'Dribbble', url: '#' }, { label: 'Twitter', url: '#' }
+    ],
+    footerText: '© 2025 Unique Nation — Unique Joseph Onyekachi.'
+};
+const DEFAULT_PROJECTS = [
+    { id: 1, title: 'Nova Portfolio', desc: 'A modern, responsive portfolio with a custom content management approach and a restrained typographic system.', tag: 'Web Design', image: '', alt: 'Nova Portfolio website preview', caseStudy: { problem: 'The client needed a portfolio that felt editorial rather than template-driven.', role: 'Design and frontend development, end to end.', process: 'Started with a typographic audit, then built a layout system around a single serif face and generous whitespace.', outcome: 'A site that loads in under a second and has been praised for its restraint.' } },
+    { id: 2, title: 'Astro Blaster', desc: 'An arcade-style space shooter built with HTML5 Canvas — complete with particle effects, sound, and leaderboards.', tag: 'Game Dev', image: '', alt: 'Astro Blaster game screenshot', caseStudy: { problem: 'Wanted a game that felt tight and responsive.', role: 'Solo — design, code, art, sound.', process: 'Prototyped the core loop in a weekend, then spent two months refining controls and adding juice.', outcome: 'A playable game running at 60fps in any browser.' } },
+    { id: 3, title: 'Brand Identity Kit', desc: 'A complete visual identity for a startup: logo, colour system, typography, and social media templates.', tag: 'Graphic Design', image: '', alt: 'Brand identity kit display', caseStudy: { problem: 'A new startup needed a complete identity that could scale from app icon to billboard.', role: 'Visual identity design and brand guidelines.', process: 'Explored several directions, settled on a geometric mark and a two-typeface pairing.', outcome: 'Consistent visual language across all touchpoints.' } },
+    { id: 4, title: 'FitTrack App', desc: 'A cross-platform fitness tracking application with workout logging, statistics, and a clean interface.', tag: 'App Dev', image: '', alt: 'FitTrack mobile app screens', caseStudy: { problem: 'Existing fitness apps were either too complex or too limited.', role: 'Design and development of the MVP.', process: 'Started with user interviews, built a design system in Figma, then moved to Flutter.', outcome: 'A working cross-platform app with workout logging and progress charts.' } },
+    { id: 5, title: 'Mini Commerce', desc: 'An e-commerce front-end with cart functionality, product filtering, and a considered checkout flow.', tag: 'Web Dev', image: '', alt: 'Mini Commerce storefront', caseStudy: { problem: 'A small retailer needed an online storefront without the overhead of a full platform.', role: 'Frontend development and UI design.', process: 'Built a component-driven storefront with cart persistence and a streamlined checkout.', outcome: 'A fast storefront the client could manage without technical knowledge.' } },
+    { id: 6, title: '3D Asset Collection', desc: 'A set of low-poly 3D models and textures created for game prototypes and visual experiments.', tag: '3D & Visual', image: '', alt: 'Low-poly 3D assets', caseStudy: { problem: 'Indie game prototypes often suffer from inconsistent art.', role: 'Modelling, texturing, and rendering.', process: 'Modelled each asset with a shared palette and low-poly count.', outcome: 'A library of 30+ assets with consistent visual language.' } }
+];
+
+/* ============ API LAYER ============ */
+const API = {
+    base: '/.netlify/functions',
+    async getContent() { try { const r = await fetch(`${this.base}/content`); if (r.ok) return await r.json(); } catch(e) {} return loadContent(); },
+    async saveContent(c) { try { await fetch(`${this.base}/content`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(c) }); } catch(e) {} saveContent(c); },
+    async getProjects() { try { const r = await fetch(`${this.base}/projects`); if (r.ok) return await r.json(); } catch(e) {} return loadProjects(); },
+    async saveProjects(l) { try { await fetch(`${this.base}/projects`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(l) }); } catch(e) {} saveProjects(l); },
+    async getMessages() { try { const r = await fetch(`${this.base}/messages`); if (r.ok) return await r.json(); } catch(e) {} return loadMessages(); },
+    async saveMessages(l) { try { await fetch(`${this.base}/messages`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(l) }); } catch(e) {} saveMessages(l); }
+};
+
+/* ============ STORAGE ============ */
+function loadContent() { const raw = localStorage.getItem('un-content'); if (!raw) { localStorage.setItem('un-content', JSON.stringify(DEFAULT_CONTENT)); return JSON.parse(JSON.stringify(DEFAULT_CONTENT)); } try { return { ...DEFAULT_CONTENT, ...JSON.parse(raw) }; } catch { return JSON.parse(JSON.stringify(DEFAULT_CONTENT)); } }
+function saveContent(c) { localStorage.setItem('un-content', JSON.stringify(c)); }
+function loadProjects() { const raw = localStorage.getItem('un-projects'); return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_PROJECTS)); }
+function saveProjects(l) { localStorage.setItem('un-projects', JSON.stringify(l)); }
+function loadMessages() { const raw = localStorage.getItem('un-messages'); return raw ? JSON.parse(raw) : []; }
+function saveMessages(l) { localStorage.setItem('un-messages', JSON.stringify(l)); }
+function loadVisitors() { const raw = localStorage.getItem('un-visitors'); return raw ? JSON.parse(raw) : []; }
+function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+
+/* ============ THEME ============ */
+const themeToggle = document.getElementById('themeToggle');
+const moon = themeToggle.querySelector('.fa-moon');
+const sun = themeToggle.querySelector('.fa-sun');
+function applyTheme() {
+    if ((localStorage.getItem('un-theme') || 'light') === 'dark') { document.body.classList.add('dark'); moon.style.display='none'; sun.style.display='block'; }
+    else { document.body.classList.remove('dark'); moon.style.display='block'; sun.style.display='none'; }
+}
+applyTheme();
+themeToggle.addEventListener('click', () => { localStorage.setItem('un-theme', document.body.classList.contains('dark') ? 'light' : 'dark'); applyTheme(); });
+
+/* ============ AUTH ============ */
+const ADMIN_USER = 'admin', ADMIN_PASS = 'unique2025';
+let isLoggedIn = sessionStorage.getItem('un-admin') === 'yes';
+function handleAdminLogin(e) { e.preventDefault(); const u = document.getElementById('adminUser').value.trim(); const p = document.getElementById('adminPass').value.trim(); if (u === ADMIN_USER && p === ADMIN_PASS) { isLoggedIn = true; sessionStorage.setItem('un-admin', 'yes'); refreshView(); showToast('Welcome back'); } else showToast('Invalid credentials'); }
+function handleLogout() { isLoggedIn = false; sessionStorage.removeItem('un-admin'); refreshView(); }
+function refreshView() {
+    document.getElementById('adminLoginView').style.display = isLoggedIn ? 'none' : 'block';
+    document.getElementById('adminDashboardView').style.display = isLoggedIn ? 'block' : 'none';
+    if (isLoggedIn) { renderStats(); renderAllEditors(); renderAdminProjects(); renderAdminMessages(); renderAdminVisitors(); }
+}
+function switchTab(name, btn) {
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('adminPanel-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name === 'messages') renderAdminMessages();
+}
+function renderStats() {
+    const msgs = loadMessages();
+    const unread = msgs.filter(m => !m.read).length;
+    document.getElementById('statVisitors').textContent = loadVisitors().length;
+    document.getElementById('statProjects').textContent = loadProjects().length;
+    document.getElementById('statMessages').textContent = msgs.length;
+    document.getElementById('statUnread').textContent = unread;
+    document.getElementById('msgDot').innerHTML = unread > 0 ? '<span class="dot"></span>' : '';
+}
+
+/* ============ IMAGE / FILE ============ */
+function fileToDataUrl(file, cb, maxMB = 3) {
+    if (!file) return;
+    if (!file.type.startsWith('image/') && !file.type.includes('pdf')) { showToast('Please choose a valid file'); return; }
+    if (file.size > maxMB * 1024 * 1024) { showToast(`File must be under ${maxMB}MB`); return; }
+    const reader = new FileReader();
+    reader.onload = ev => cb(ev.target.result);
+    reader.readAsDataURL(file);
+}
+function handleHeroImageUpload(e) { fileToDataUrl(e.target.files[0], url => { document.getElementById('f-heroImage').value = url; renderHeroPreview(url); showToast('Photo ready — click Save Photo'); }); e.target.value = ''; }
+function clearHeroImage() { document.getElementById('f-heroImage').value = ''; renderHeroPreview(''); }
+function renderHeroPreview(url) {
+    const el = document.getElementById('heroImagePreview');
+    el.innerHTML = url && url.trim() ? `<img src="${url}" class="image-preview" onerror="this.outerHTML='<div class=&quot;image-preview-placeholder&quot;>Invalid image</div>'">` : `<div class="image-preview-placeholder">No photo</div>`;
+}
+function saveHeroImage() {
+    const c = loadContent();
+    c.heroImage = document.getElementById('f-heroImage').value.trim();
+    c.heroImageName = document.getElementById('f-heroImageName').value.trim();
+    c.heroImageRole = document.getElementById('f-heroImageRole').value.trim();
+    saveContent(c); showToast('Profile photo saved');
+}
+function handleCVUpload(e) { fileToDataUrl(e.target.files[0], url => { document.getElementById('f-cvUrl').value = url; showToast('CV ready — click Save CV'); }, 5); e.target.value = ''; }
+function saveCV() { const c = loadContent(); c.cvUrl = document.getElementById('f-cvUrl').value.trim(); saveContent(c); showToast('CV saved'); }
+
+let pendingProjectImage = '';
+function handleNewProjectImage(e) { fileToDataUrl(e.target.files[0], url => { pendingProjectImage = url; document.getElementById('projImageUrl').value = ''; renderNewProjPreview(url); }); e.target.value = ''; }
+function previewNewProjectImage() { pendingProjectImage = ''; renderNewProjPreview(document.getElementById('projImageUrl').value.trim()); }
+function renderNewProjPreview(url) {
+    const el = document.getElementById('newProjPreview');
+    el.innerHTML = url && url.trim() ? `<img src="${url}" class="image-preview wide" onerror="this.outerHTML='<div class=&quot;image-preview-placeholder wide&quot;>Invalid image</div>'">` : `<div class="image-preview-placeholder wide">No image</div>`;
+}
+
+/* ============ EDITORS ============ */
+function renderAllEditors() {
+    const c = loadContent();
+    document.getElementById('f-logoMark').value = c.logoMark;
+    document.getElementById('f-logoMain').value = c.logoMain;
+    document.getElementById('f-logoSub').value = c.logoSub;
+    document.getElementById('f-footerText').value = c.footerText;
+    document.getElementById('f-heroBadge').value = c.heroBadge;
+    document.getElementById('f-heroTitle').value = c.heroTitle;
+    document.getElementById('f-heroIntro').value = c.heroIntro;
+    document.getElementById('f-heroPhrases').value = (c.heroPhrases||[]).join(', ');
+    document.getElementById('f-heroStatus').value = c.heroStatus || '';
+    document.getElementById('f-cvUrl').value = c.cvUrl || '';
+    document.getElementById('f-heroImage').value = c.heroImage || '';
+    document.getElementById('f-heroImageName').value = c.heroImageName || '';
+    document.getElementById('f-heroImageRole').value = c.heroImageRole || '';
+    renderHeroPreview(c.heroImage || '');
+    document.getElementById('f-servicesEyebrow').value = c.servicesEyebrow || 'Disciplines';
+    document.getElementById('f-servicesTitle').value = c.servicesTitle;
+    document.getElementById('f-servicesSubtitle').value = c.servicesSubtitle;
+    document.getElementById('f-testimonialsTitle').value = c.testimonialsTitle || '';
+    document.getElementById('f-testimonialsSubtitle').value = c.testimonialsSubtitle || '';
+    document.getElementById('f-aboutTitle').value = c.aboutTitle;
+    document.getElementById('f-aboutSubtitle').value = c.aboutSubtitle;
+    document.getElementById('f-skills').value = (c.skills||[]).join(', ');
+    document.getElementById('f-projectsTitle').value = c.projectsTitle;
+    document.getElementById('f-projectsSubtitle').value = c.projectsSubtitle;
+    document.getElementById('f-contactTitle').value = c.contactTitle;
+    document.getElementById('f-contactSubtitle').value = c.contactSubtitle;
+    document.getElementById('f-contactHeading').value = c.contactHeading;
+    document.getElementById('f-contactText').value = c.contactText;
+    document.getElementById('f-contactEmail').value = c.contactEmail;
+    document.getElementById('f-contactLocation').value = c.contactLocation;
+    renderServicesEditor(); renderTestimonialsEditor(); renderParagraphsEditor(); renderStatsEditor(); renderTimelineEditor(); renderSocialsEditor();
+}
+function renderServicesEditor() {
+    const items = loadContent().services || [];
+    document.getElementById('servicesEditor').innerHTML = items.map((s, i) => `
+        <div class="repeat-row"><div class="fields">
+            <input type="text" class="svc-title" placeholder="Title" value="${esc(s.title)}">
+            <textarea class="svc-desc" placeholder="Description">${esc(s.desc)}</textarea>
+            <input type="text" class="svc-tags" placeholder="Tags (comma-separated)" value="${esc(s.tags)}">
+        </div><button class="remove-btn" onclick="removeService(${i})"><i class="fas fa-trash"></i></button></div>
+    `).join('');
+}
+function renderTestimonialsEditor() {
+    const items = loadContent().testimonials || [];
+    document.getElementById('testimonialsEditor').innerHTML = items.map((t, i) => `
+        <div class="repeat-row"><div class="fields">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">
+                <input type="text" class="test-name" placeholder="Name" value="${esc(t.name)}">
+                <input type="text" class="test-role" placeholder="Role / Company" value="${esc(t.role)}">
+            </div>
+            <textarea class="test-quote" placeholder="Quote">${esc(t.quote)}</textarea>
+        </div><button class="remove-btn" onclick="removeTestimonial(${i})"><i class="fas fa-trash"></i></button></div>
+    `).join('');
+}
+function renderParagraphsEditor() {
+    const ps = loadContent().aboutParagraphs || [];
+    document.getElementById('paragraphsEditor').innerHTML = ps.map((p, i) => `<div class="repeat-row"><div class="fields"><textarea class="para-text">${esc(p)}</textarea></div><button class="remove-btn" onclick="removeParagraph(${i})"><i class="fas fa-trash"></i></button></div>`).join('');
+}
+function renderStatsEditor() {
+    const stats = loadContent().stats || [];
+    document.getElementById('statsEditor').innerHTML = stats.map((s, i) => `<div class="repeat-row"><div class="fields" style="grid-template-columns:1fr 2fr;"><input type="text" class="stat-num" placeholder="Number" value="${esc(s.number)}"><input type="text" class="stat-lbl" placeholder="Label" value="${esc(s.label)}"></div><button class="remove-btn" onclick="removeStat(${i})"><i class="fas fa-trash"></i></button></div>`).join('');
+}
+function renderTimelineEditor() {
+    const tl = loadContent().timeline || [];
+    document.getElementById('timelineEditor').innerHTML = tl.map((t, i) => `<div class="repeat-row"><div class="fields"><input type="text" class="tl-date" placeholder="Date" value="${esc(t.date)}"><input type="text" class="tl-title" placeholder="Title" value="${esc(t.title)}"><textarea class="tl-desc" placeholder="Description">${esc(t.desc)}</textarea></div><button class="remove-btn" onclick="removeTimeline(${i})"><i class="fas fa-trash"></i></button></div>`).join('');
+}
+function renderSocialsEditor() {
+    const socials = loadContent().socials || [];
+    document.getElementById('socialsEditor').innerHTML = socials.map((s, i) => `<div class="repeat-row"><div class="fields" style="grid-template-columns:1fr 2fr;"><input type="text" class="soc-label" placeholder="Label" value="${esc(s.label)}"><input type="text" class="soc-url" placeholder="URL" value="${esc(s.url)}"></div><button class="remove-btn" onclick="removeSocial(${i})"><i class="fas fa-trash"></i></button></div>`).join('');
+}
+
+/* ============ SAVES ============ */
+function saveBranding() { const c = loadContent(); c.logoMark = document.getElementById('f-logoMark').value.trim(); c.logoMain = document.getElementById('f-logoMain').value.trim(); c.logoSub = document.getElementById('f-logoSub').value.trim(); c.footerText = document.getElementById('f-footerText').value; saveContent(c); showToast('Branding saved'); }
+function saveHome() { const c = loadContent(); c.heroBadge = document.getElementById('f-heroBadge').value; c.heroTitle = document.getElementById('f-heroTitle').value; c.heroIntro = document.getElementById('f-heroIntro').value; c.heroPhrases = document.getElementById('f-heroPhrases').value.split(',').map(s => s.trim()).filter(Boolean); c.heroStatus = document.getElementById('f-heroStatus').value.trim(); saveContent(c); showToast('Hero saved'); }
+function saveServicesHeader() { const c = loadContent(); c.servicesEyebrow = document.getElementById('f-servicesEyebrow').value.trim(); c.servicesTitle = document.getElementById('f-servicesTitle').value; c.servicesSubtitle = document.getElementById('f-servicesSubtitle').value; saveContent(c); showToast('Services header saved'); }
+function saveServices() { const c = loadContent(); c.services = [...document.querySelectorAll('#servicesEditor .repeat-row')].map(r => ({ title: r.querySelector('.svc-title').value.trim(), desc: r.querySelector('.svc-desc').value.trim(), tags: r.querySelector('.svc-tags').value.trim() })); saveContent(c); showToast('Services saved'); }
+function saveTestimonials() { const c = loadContent(); c.testimonialsTitle = document.getElementById('f-testimonialsTitle').value; c.testimonialsSubtitle = document.getElementById('f-testimonialsSubtitle').value; c.testimonials = [...document.querySelectorAll('#testimonialsEditor .repeat-row')].map(r => ({ name: r.querySelector('.test-name').value.trim(), role: r.querySelector('.test-role').value.trim(), quote: r.querySelector('.test-quote').value.trim() })); saveContent(c); showToast('Testimonials saved'); }
+function saveAboutHeader() { const c = loadContent(); c.aboutTitle = document.getElementById('f-aboutTitle').value; c.aboutSubtitle = document.getElementById('f-aboutSubtitle').value; saveContent(c); showToast('About header saved'); }
+function saveParagraphs() { const c = loadContent(); c.aboutParagraphs = [...document.querySelectorAll('#paragraphsEditor .para-text')].map(t => t.value); saveContent(c); showToast('Paragraphs saved'); }
+function saveSkills() { const c = loadContent(); c.skills = document.getElementById('f-skills').value.split(',').map(s => s.trim()).filter(Boolean); saveContent(c); showToast('Skills saved'); }
+function saveStats() { const c = loadContent(); c.stats = [...document.querySelectorAll('#statsEditor .repeat-row')].map(r => ({ number: r.querySelector('.stat-num').value.trim(), label: r.querySelector('.stat-lbl').value.trim() })); saveContent(c); showToast('Stats saved'); }
+function saveTimeline() { const c = loadContent(); c.timeline = [...document.querySelectorAll('#timelineEditor .repeat-row')].map(r => ({ date: r.querySelector('.tl-date').value.trim(), title: r.querySelector('.tl-title').value.trim(), desc: r.querySelector('.tl-desc').value.trim() })); saveContent(c); showToast('Timeline saved'); }
+function saveProjectsHeader() { const c = loadContent(); c.projectsTitle = document.getElementById('f-projectsTitle').value; c.projectsSubtitle = document.getElementById('f-projectsSubtitle').value; saveContent(c); showToast('Projects header saved'); }
+function saveContactHeader() { const c = loadContent(); c.contactTitle = document.getElementById('f-contactTitle').value; c.contactSubtitle = document.getElementById('f-contactSubtitle').value; saveContent(c); showToast('Contact header saved'); }
+function saveContactDetails() { const c = loadContent(); c.contactHeading = document.getElementById('f-contactHeading').value; c.contactText = document.getElementById('f-contactText').value; c.contactEmail = document.getElementById('f-contactEmail').value; c.contactLocation = document.getElementById('f-contactLocation').value; saveContent(c); showToast('Contact saved'); }
+function saveSocials() { const c = loadContent(); c.socials = [...document.querySelectorAll('#socialsEditor .repeat-row')].map(r => ({ label: r.querySelector('.soc-label').value.trim(), url: r.querySelector('.soc-url').value.trim() })); saveContent(c); showToast('Social links saved'); }
+
+/* ============ REPEATERS ============ */
+function addService() { const c = loadContent(); c.services.push({ title: 'New service', desc: 'Description...', tags: 'Tag1, Tag2' }); saveContent(c); renderServicesEditor(); }
+function removeService(i) { const c = loadContent(); c.services.splice(i,1); saveContent(c); renderServicesEditor(); }
+function addTestimonial() { const c = loadContent(); c.testimonials.push({ name: 'Name', role: 'Role', quote: 'Quote...' }); saveContent(c); renderTestimonialsEditor(); }
+function removeTestimonial(i) { const c = loadContent(); c.testimonials.splice(i,1); saveContent(c); renderTestimonialsEditor(); }
+function addParagraph() { const c = loadContent(); c.aboutParagraphs.push('New paragraph...'); saveContent(c); renderParagraphsEditor(); }
+function removeParagraph(i) { const c = loadContent(); c.aboutParagraphs.splice(i,1); saveContent(c); renderParagraphsEditor(); }
+function addStat() { const c = loadContent(); c.stats.push({ number: '0', label: 'New stat' }); saveContent(c); renderStatsEditor(); }
+function removeStat(i) { const c = loadContent(); c.stats.splice(i,1); saveContent(c); renderStatsEditor(); }
+function addTimeline() { const c = loadContent(); c.timeline.push({ date: '2025', title: 'New entry', desc: 'Description...' }); saveContent(c); renderTimelineEditor(); }
+function removeTimeline(i) { const c = loadContent(); c.timeline.splice(i,1); saveContent(c); renderTimelineEditor(); }
+function addSocial() { const c = loadContent(); c.socials.push({ label: 'New link', url: '#' }); saveContent(c); renderSocialsEditor(); }
+function removeSocial(i) { const c = loadContent(); c.socials.splice(i,1); saveContent(c); renderSocialsEditor(); }
+
+/* ============ PROJECTS ============ */
+function handleAddProject(e) {
+    e.preventDefault();
+    const title = document.getElementById('projTitle').value.trim();
+    const desc = document.getElementById('projDesc').value.trim();
+    const tag = document.getElementById('projTag').value;
+    const alt = document.getElementById('projAlt').value.trim();
+    const urlField = document.getElementById('projImageUrl').value.trim();
+    const image = pendingProjectImage || urlField || '';
+    const caseStudy = {
+        problem: document.getElementById('projCaseProblem').value.trim(),
+        role: document.getElementById('projCaseRole').value.trim(),
+        process: document.getElementById('projCaseProcess').value.trim(),
+        outcome: document.getElementById('projCaseOutcome').value.trim()
+    };
+    if (!title || !desc) return;
+    const projects = loadProjects();
+    projects.push({ id: Date.now(), title, desc, tag, image, alt, caseStudy });
+    saveProjects(projects);
+    e.target.reset();
+    pendingProjectImage = '';
+    renderNewProjPreview('');
+    renderAdminProjects(); renderStats();
+    showToast('Project added');
+}
+function deleteProject(id) {
+    if (!confirm('Delete this project?')) return;
+    saveProjects(loadProjects().filter(p => p.id !== id));
+    renderAdminProjects(); renderStats();
+    showToast('Project deleted');
+}
+function renderAdminProjects() {
+    const body = document.getElementById('adminProjectsBody');
+    const projects = loadProjects();
+    if (!projects.length) { body.innerHTML = '<tr><td colspan="4"><div class="empty-state">No projects yet.</div></td></tr>'; return; }
+    body.innerHTML = projects.map(p => `
+        <tr>
+            <td>${p.image && p.image.trim() ? `<img src="${p.image}" class="thumb" onerror="this.outerHTML='<div class=&quot;thumb-placeholder&quot;>—</div>'">` : `<div class="thumb-placeholder">—</div>`}</td>
+            <td><strong>${esc(p.title)}</strong></td>
+            <td><span class="tag">${esc(p.tag)}</span></td>
+            <td><button class="btn btn-danger" onclick="deleteProject(${p.id})"><i class="fas fa-trash"></i></button></td>
+        </tr>
+    `).join('');
+}
+
+/* ============ MESSAGES ============ */
+let currentMsgIndex = -1;
+function renderAdminMessages() {
+    const body = document.getElementById('adminMessagesBody');
+    const msgs = loadMessages();
+    if (!msgs.length) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state">No messages yet.</div></td></tr>'; return; }
+    body.innerHTML = msgs.map((m, i) => `
+        <tr class="${m.read ? '' : 'unread'}">
+            <td><strong>${esc(m.name)}</strong>${m.read ? '' : '<span class="unread-badge">New</span>'}</td>
+            <td>${esc(m.email)}</td>
+            <td><div class="msg-preview">${esc(m.message)}</div></td>
+            <td style="font-size:.78rem;color:var(--text-soft);white-space:nowrap;">${m.date}</td>
+            <td><div class="actions"><button class="btn-view" onclick="openMessage(${i})"><i class="fas fa-eye" style="margin-right:4px;"></i>View</button><button class="btn btn-danger" onclick="deleteMessage(${i})"><i class="fas fa-trash"></i></button></div></td>
+        </tr>
+    `).join('');
+}
+function openMessage(i) {
+    const msgs = loadMessages(); const m = msgs[i]; if (!m) return;
+    currentMsgIndex = i;
+    document.getElementById('modalSender').textContent = m.name;
+    document.getElementById('modalEmail').textContent = m.email;
+    document.getElementById('modalDate').textContent = m.date;
+    document.getElementById('modalMessage').textContent = m.message;
+    document.getElementById('messageModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (!m.read) { msgs[i].read = true; saveMessages(msgs); renderAdminMessages(); renderStats(); }
+}
+function closeMessageModal() { document.getElementById('messageModal').classList.remove('open'); document.body.style.overflow = ''; currentMsgIndex = -1; }
+function replyToMessage() { const msgs = loadMessages(); if (currentMsgIndex < 0) return; const m = msgs[currentMsgIndex]; window.location.href = `mailto:${m.email}?subject=Re: Your message to Unique Nation&body=Hi ${encodeURIComponent(m.name)},%0D%0A%0D%0AThanks for reaching out.`; }
+function deleteCurrentMessage() { if (currentMsgIndex < 0) return; if (!confirm('Delete this message?')) return; const msgs = loadMessages(); msgs.splice(currentMsgIndex, 1); saveMessages(msgs); closeMessageModal(); renderAdminMessages(); renderStats(); showToast('Message deleted'); }
+function deleteMessage(i) { if (!confirm('Delete this message?')) return; const msgs = loadMessages(); msgs.splice(i, 1); saveMessages(msgs); renderAdminMessages(); renderStats(); showToast('Message deleted'); }
+function markAllRead() { const msgs = loadMessages(); msgs.forEach(m => m.read = true); saveMessages(msgs); renderAdminMessages(); renderStats(); showToast('All messages marked read'); }
+document.getElementById('messageModal').addEventListener('click', e => { if (e.target.id === 'messageModal') closeMessageModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMessageModal(); });
+
+/* ============ VISITORS ============ */
+function renderAdminVisitors() {
+    const body = document.getElementById('adminVisitorsBody');
+    const v = loadVisitors();
+    if (!v.length) { body.innerHTML = '<tr><td colspan="4"><div class="empty-state">No visits yet.</div></td></tr>'; return; }
+    body.innerHTML = v.slice(0, 30).map(x => `
+        <tr>
+            <td style="font-size:.82rem;">${x.time}</td>
+            <td><span class="tag">${esc(x.page)}</span></td>
+            <td style="font-size:.82rem;">${esc(x.browser)}</td>
+            <td><span class="visitor-badge">${x.isNew ? 'New' : 'Returning'}</span></td>
+        </tr>
+    `).join('');
+}
+
+/* ============ RESET ============ */
+function resetAllContent() {
+    if (!confirm('Reset ALL site content to defaults? Projects, messages, and visitors will NOT be affected.')) return;
+    localStorage.removeItem('un-content');
+    renderAllEditors(); renderStats();
+    showToast('Content reset to defaults');
+}
+
+/* ============ TOAST ============ */
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+window.addEventListener('DOMContentLoaded', refreshView);
+</script>
+</body>
+</html>

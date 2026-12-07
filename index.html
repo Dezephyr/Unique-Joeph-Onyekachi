@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Joseph Onyekachi — Web Designer & Developer</title>
+    <meta name="description" content="Unique Joseph Onyekachi — Web Designer & Developer based in Nigeria. Building thoughtful websites, applications, and interactive experiences with precision and intent.">
+    <meta property="og:title" content="Unique Joseph Onyekachi — Designer & Developer">
+    <meta property="og:description" content="Thoughtful digital products with precision and intent.">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f8f6f2;
+            --bg-alt: #fdfbf8;
+            --surface: #ffffff;
+            --surface-raised: #fefcf9;
+            --text: #16150f;
+            --text-muted: #625e55;
+            --text-soft: #98938a;
+            --border: #e6e1d7;
+            --border-strong: #d2ccbf;
+            --accent: #2e2a22;
+            --gold: #b8894a;
+            --gold-bright: #d9ad6f;
+            --gold-glow: rgba(184, 137, 74, 0.18);
+            --green: #6fa96f;
+            --header-bg: rgba(248, 246, 242, 0.86);
+            --shadow-xs: 0 1px 2px rgba(80, 65, 40, 0.04);
+            --shadow-sm: 0 2px 6px rgba(80, 65, 40, 0.05), 0 8px 20px -12px rgba(80, 65, 40, 0.10);
+            --shadow-md: 0 4px 12px rgba(80, 65, 40, 0.06), 0 20px 40px -18px rgba(80, 65, 40, 0.16);
+            --shadow-lg: 0 8px 24px rgba(80, 65, 40, 0.08), 0 36px 64px -24px rgba(80, 65, 40, 0.22);
+        }
+        body.dark {
+            --bg: #13120e;
+            --bg-alt: #191812;
+            --surface: #1e1c16;
+            --surface-raised: #24211a;
+            --text: #ece8e0;
+            --text-muted: #a39e92;
+            --text-soft: #6e6a60;
+            --border: #2c2922;
+            --border-strong: #3c3830;
+            --accent: #ddd4c2;
+            --gold: #d9ad6f;
+            --gold-bright: #ecc488;
+            --gold-glow: rgba(217, 173, 111, 0.22);
+            --header-bg: rgba(19, 18, 14, 0.88);
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35), 0 20px 40px -18px rgba(0, 0, 0, 0.6);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4), 0 36px 64px -24px rgba(0, 0, 0, 0.7);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family:'Inter',system-ui,sans-serif;
+            background:var(--bg); color:var(--text);
+            line-height:1.65; -webkit-font-smoothing:antialiased;
+            transition:background .4s,color .4s;
+            overflow-x:hidden;
+        }
+        :focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+        .container { max-width:1180px; margin:0 auto; padding:0 2rem; }
+        .page { display:none; animation:pageIn .6s cubic-bezier(.22,.61,.36,1); }
+        .page.active { display:block; }
+        @keyframes pageIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+        h1,h2,h3,h4 { font-family:'Playfair Display',serif; font-weight:600; letter-spacing:-.015em; line-height:1.15; }
+        .eyebrow { font-size:.7rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; display:block; }
+        .section-title { font-size:2.8rem; line-height:1.1; margin-bottom:1rem; }
+        .section-subtitle { color:var(--text-muted); max-width:580px; font-size:1.05rem; margin-bottom:3.5rem; font-weight:300; }
+
+        /* ============ PRELOADER ============ */
+        .preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--bg);
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+        .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .preloader-blob {
+            width: 120px; height: 120px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+            border-radius: 60% 40% 40% 60% / 50% 60% 40% 50%;
+            animation: blobSpin 3s ease-in-out infinite, blobPulse 2s ease-in-out infinite;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 50px -15px var(--gold-glow);
+            position: relative;
+        }
+        .preloader-blob::after {
+            content: ''; position: absolute; inset: 12px; border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 60%);
+            animation: blobMorphInner 4s ease-in-out infinite alternate;
+        }
+        @keyframes blobSpin {
+            0%   { border-radius: 60% 40% 40% 60% / 50% 60% 40% 50%; transform: rotate(0deg) scale(1); }
+            25%  { border-radius: 40% 60% 55% 45% / 45% 55% 45% 55%; transform: rotate(90deg) scale(1.05); }
+            50%  { border-radius: 55% 45% 50% 50% / 55% 45% 55% 45%; transform: rotate(180deg) scale(1); }
+            75%  { border-radius: 45% 55% 40% 60% / 60% 40% 60% 40%; transform: rotate(270deg) scale(1.05); }
+            100% { border-radius: 60% 40% 40% 60% / 50% 60% 40% 50%; transform: rotate(360deg) scale(1); }
+        }
+        @keyframes blobPulse {
+            0%, 100% { box-shadow: 0 20px 50px -15px var(--gold-glow); }
+            50%      { box-shadow: 0 20px 70px -15px var(--gold-glow), 0 0 0 12px rgba(184,137,74,0.06); }
+        }
+        @keyframes blobMorphInner {
+            0%   { border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%; }
+            100% { border-radius: 60% 40% 40% 60% / 40% 60% 40% 60%; }
+        }
+        .preloader-welcome {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem; font-weight: 600;
+            color: var(--text); letter-spacing: -0.01em;
+            margin-bottom: 1rem; text-align: center; padding: 0 1.5rem;
+            opacity: 0; animation: fadeUpIn .8s ease .2s forwards;
+        }
+        .preloader-welcome em { font-style: italic; color: var(--gold); }
+        @keyframes fadeUpIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .preloader-status {
+            font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--text-soft); font-weight: 500; text-align: center;
+            min-height: 1.4em; padding: 0 1.5rem;
+        }
+        .preloader-status .preloader-typed { color: var(--text); font-weight: 600; }
+        .preloader-status .preloader-cursor {
+            display: inline-block; width: 1px; height: .95em;
+            background: var(--gold); margin-left: 3px;
+            vertical-align: text-bottom; animation: blink .9s infinite;
+        }
+        .preloader-progress {
+            margin-top: 2.5rem; width: 180px; height: 1px;
+            background: var(--border); overflow: hidden; position: relative;
+        }
+        .preloader-progress::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: progressSlide 1.6s ease-in-out infinite;
+        }
+        @keyframes progressSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        @keyframes blink { 50% { border-color: transparent; } }
+        @keyframes statusPulse { 0%,100%{box-shadow:0 0 0 0 rgba(111,169,111,0.4)} 50%{box-shadow:0 0 0 6px rgba(111,169,111,0)} }
+
+        /* ============ HEADER ============ */
+        header {
+            position:sticky; top:0; z-index:100;
+            background:var(--header-bg);
+            backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+            border-bottom:1px solid var(--border);
+            transition:background .4s,border .4s;
+        }
+        nav { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 0; gap:2rem; }
+        .logo { display:flex; align-items:center; gap:.8rem; cursor:pointer; text-decoration:none; color:var(--text); transition:opacity .2s; }
+        .logo:hover { opacity:.8; }
+        .logo-mark {
+            width:40px; height:40px; background:var(--text); color:var(--bg);
+            display:flex; align-items:center; justify-content:center;
+            font-family:'Playfair Display',serif; font-weight:700; font-size:1.15rem;
+            border-radius:3px; position:relative; overflow:hidden;
+            transition:transform .3s;
+        }
+        .logo-mark::after {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(135deg, transparent 45%, rgba(255,255,255,0.12) 50%, transparent 55%);
+            transform:translateX(-120%); transition:transform .7s;
+        }
+        .logo:hover .logo-mark::after { transform:translateX(120%); }
+        .logo:hover .logo-mark { transform:rotate(-3deg); }
+        .logo-text { display:flex; flex-direction:column; line-height:1.15; }
+        .logo-text .main { font-family:'Playfair Display',serif; font-size:1.18rem; font-weight:600; }
+        .logo-text .sub { font-size:.6rem; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--text-soft); margin-top:.2rem; }
+        .nav-links { display:flex; gap:2.4rem; list-style:none; align-items:center; }
+        .nav-links a { text-decoration:none; color:var(--text-muted); font-size:.88rem; font-weight:500; cursor:pointer; transition:color .25s; position:relative; padding:.2rem 0; }
+        .nav-links a::after { content:''; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:var(--gold); transition:width .35s cubic-bezier(.22,.61,.36,1); }
+        .nav-links a:hover { color:var(--text); }
+        .nav-links a:hover::after { width:100%; }
+        .nav-links a.active-nav { color:var(--text); }
+        .nav-links a.active-nav::after { width:100%; }
+        .header-actions { display:flex; align-items:center; gap:1rem; }
+        .theme-toggle {
+            background:none; border:1px solid var(--border-strong);
+            width:40px; height:40px; border-radius:50%;
+            cursor:pointer; display:flex; align-items:center; justify-content:center;
+            color:var(--text-muted); font-size:.85rem; transition:all .3s;
+            position:relative;
+        }
+        .theme-toggle:hover { border-color:var(--gold); color:var(--gold); transform:rotate(20deg); }
+        .menu-toggle { display:none; background:none; border:none; font-size:1.4rem; color:var(--text); cursor:pointer; padding:.4rem; }
+
+        /* ============ BUTTONS ============ */
+        .btn {
+            display:inline-flex; align-items:center; gap:.55rem;
+            padding:.9rem 1.9rem; border-radius:3px;
+            font-family:'Inter',sans-serif; font-size:.85rem; font-weight:500;
+            letter-spacing:.02em; text-decoration:none; transition:all .3s cubic-bezier(.22,.61,.36,1);
+            border:none; cursor:pointer; position:relative; overflow:hidden;
+        }
+        .btn-primary {
+            background:var(--text); color:var(--bg);
+            box-shadow:0 2px 8px -2px rgba(0,0,0,0.15);
+        }
+        .btn-primary::after {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+            transform:translateX(-120%); transition:transform .7s;
+        }
+        .btn-primary:hover { background:var(--gold); color:#fff; transform:translateY(-2px); box-shadow:0 8px 20px -6px var(--gold-glow); }
+        .btn-primary:hover::after { transform:translateX(120%); }
+        .btn-outline { background:transparent; border:1px solid var(--border-strong); color:var(--text); }
+        .btn-outline:hover { border-color:var(--gold); color:var(--gold); background:rgba(184,137,74,0.04); transform:translateY(-2px); }
+        .btn-text {
+            background:none; border:none; color:var(--text-muted);
+            font-size:.82rem; cursor:pointer; text-decoration:none;
+            padding:.3rem 0; transition:all .2s; font-family:'Inter',sans-serif;
+            display:inline-flex; align-items:center; gap:.35rem; font-weight:500;
+        }
+        .btn-text:hover { color:var(--gold); gap:.6rem; }
+        .btn-text .arrow { transition:transform .25s; }
+        .btn-text:hover .arrow { transform:translateX(3px); }
+
+        section { padding:6rem 0; }
+        .page:first-child section { padding-top:4rem; }
+
+        /* ============ HERO ============ */
+        .hero {
+            display:grid; grid-template-columns:1.05fr 1fr; gap:5rem; align-items:center;
+            padding:3rem 0 2rem; position:relative;
+        }
+        .hero::before {
+            content:''; position:absolute; inset:-2rem -2rem auto -2rem; height:85%;
+            background:radial-gradient(ellipse at 70% 30%, var(--gold-glow) 0%, transparent 65%);
+            pointer-events:none; z-index:-1;
+        }
+        .hero-content { max-width:560px; }
+        .hero-badge {
+            display:inline-block; font-size:.7rem; font-weight:600;
+            letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+            padding:.45rem 0; margin-bottom:1.8rem;
+            border-bottom:1px solid var(--gold);
+        }
+        .hero h1 { font-size:4rem; line-height:1.03; margin-bottom:1.8rem; letter-spacing:-.025em; }
+        .hero h1 em { font-style:italic; color:var(--gold); position:relative; display:inline-block; }
+        .hero h1 em::after {
+            content:''; position:absolute; left:0; right:0; bottom:.1em; height:.12em;
+            background:var(--gold); opacity:.2; border-radius:2px;
+        }
+        .hero p { font-size:1.1rem; color:var(--text-muted); margin-bottom:1rem; font-weight:300; line-height:1.8; }
+        .hero .typed-line { font-size:.92rem; color:var(--text-soft); margin-bottom:1.2rem; font-weight:400; }
+        .typed-text { color:var(--text); font-weight:500; border-right:1.5px solid var(--gold); padding-right:3px; animation:blink 1s infinite; }
+        .hero-status {
+            display:inline-flex; align-items:center; gap:.6rem;
+            font-size:.78rem; color:var(--text-muted); margin-bottom:2.5rem;
+            padding:.5rem 1rem; background:var(--bg-alt);
+            border:1px solid var(--border); border-radius:3px;
+            transition:all .3s;
+        }
+        .hero-status:hover { border-color:var(--border-strong); }
+        .hero-status .dot { width:6px; height:6px; background:var(--green); border-radius:50%; flex-shrink:0; animation:statusPulse 2s infinite; }
+        .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+
+        /* Blob portrait */
+        .hero-image-wrap { position:relative; display:flex; justify-content:center; padding:2rem; }
+        .hero-image {
+            width:100%; max-width:390px; aspect-ratio:1/1;
+            overflow:hidden; position:relative;
+            border-radius:60% 40% 40% 60% / 50% 60% 40% 50%;
+            animation:blobMorph 14s ease-in-out infinite alternate;
+            box-shadow:0 30px 60px -20px rgba(80,65,40,0.28), 0 0 0 1px var(--border);
+            background:linear-gradient(135deg,var(--bg-alt) 0%,var(--border) 100%);
+            transition:box-shadow .4s;
+        }
+        .hero-image:hover { box-shadow:0 40px 80px -20px rgba(80,65,40,0.35), 0 0 0 1px var(--gold); }
+        @keyframes blobMorph {
+            0%   { border-radius:58% 42% 42% 58% / 48% 58% 42% 52%; }
+            50%  { border-radius:45% 55% 52% 48% / 52% 48% 52% 48%; }
+            100% { border-radius:52% 48% 45% 55% / 55% 45% 50% 50%; }
+        }
+        .hero-image img { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(8%); transition:filter .4s,transform .6s; }
+        .hero-image:hover img { filter:grayscale(0); transform:scale(1.04); }
+        .hero-image .placeholder {
+            width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+            color:var(--text-soft); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+            text-align:center; padding:3rem;
+        }
+        .hero-image-caption {
+            position:absolute; bottom:1rem; right:0;
+            background:var(--surface); border:1px solid var(--border);
+            padding:1rem 1.5rem; font-size:.7rem; letter-spacing:.1em;
+            text-transform:uppercase; color:var(--text-muted);
+            box-shadow:var(--shadow-md); border-radius:3px;
+        }
+        .hero-image-caption strong { color:var(--text); font-weight:600; display:block; font-size:.82rem; margin-bottom:.2rem; letter-spacing:.05em; }
+
+        /* ============ DIVIDER ============ */
+        .divider-label { display:flex; align-items:center; gap:1.5rem; margin-bottom:3.5rem; }
+        .divider-label .num { font-family:'Playfair Display',serif; font-size:.95rem; color:var(--gold); font-weight:600; }
+        .divider-label .line { flex:1; height:1px; background:var(--border); }
+        .divider-label .label { font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--text-soft); font-weight:600; }
+
+        /* ============ SERVICES ============ */
+        .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0; border-top:1px solid var(--border); }
+        .service-card {
+            padding:2.5rem 2rem 2.5rem 0; border-bottom:1px solid var(--border);
+            position:relative; transition:background .35s;
+        }
+        .service-card:not(:nth-child(3n)) { border-right:1px solid var(--border); padding-right:2.5rem; }
+        .service-card:not(:first-child) { padding-left:2.5rem; }
+        .service-card:hover { background:linear-gradient(180deg,transparent 0%,var(--gold-glow) 100%); }
+        .service-num { font-family:'Playfair Display',serif; font-size:.85rem; color:var(--gold); font-weight:600; margin-bottom:1.2rem; display:block; }
+        .service-card h3 { font-size:1.4rem; margin-bottom:.8rem; font-weight:600; }
+        .service-card p { color:var(--text-muted); font-size:.92rem; line-height:1.75; margin-bottom:1.2rem; font-weight:300; }
+        .service-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .service-tags span {
+            font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+            color:var(--text-soft); padding:.32rem .75rem;
+            border:1px solid var(--border); font-weight:500;
+            transition:all .25s;
+        }
+        .service-card:hover .service-tags span { border-color:var(--gold); color:var(--gold); }
+
+        /* ============ ABOUT ============ */
+        .about-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:5rem; align-items:start; }
+        .about-text p { color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem; font-weight:300; line-height:1.85; }
+        .about-text p strong { color:var(--text); font-weight:500; }
+        .skills { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:2.5rem; }
+        .skill-tag {
+            font-size:.76rem; color:var(--text-muted); padding:.45rem 1rem;
+            border:1px solid var(--border); transition:all .25s;
+        }
+        .skill-tag:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-1px); }
+        .about-aside { position:sticky; top:8rem; }
+        .stats-list { border-top:1px solid var(--border); }
+        .stat-row { display:flex; justify-content:space-between; align-items:baseline; padding:1.5rem 0; border-bottom:1px solid var(--border); transition:padding .3s; }
+        .stat-row:hover { padding-left:.5rem; }
+        .stat-row .num { font-family:'Playfair Display',serif; font-size:2.3rem; font-weight:600; color:var(--text); }
+        .stat-row .lbl { font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-soft); font-weight:500; }
+
+        /* ============ TIMELINE ============ */
+        .timeline { margin-top:5rem; }
+        .timeline-list { border-top:1px solid var(--border); }
+        .timeline-item {
+            display:grid; grid-template-columns:200px 1fr; gap:2rem;
+            padding:2rem 0; border-bottom:1px solid var(--border);
+            transition:padding .3s;
+        }
+        .timeline-item:hover { padding-left:.5rem; }
+        .timeline-item .date { font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+        .timeline-item h4 { font-size:1.15rem; margin-bottom:.5rem; font-weight:600; }
+        .timeline-item p { color:var(--text-muted); font-size:.92rem; font-weight:300; line-height:1.75; }
+
+        /* ============ PROJECTS ============ */
+        .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:2.5rem; }
+        .project-card {
+            background:var(--surface); border:1px solid var(--border);
+            overflow:hidden; transition:all .45s cubic-bezier(.22,.61,.36,1);
+            display:flex; flex-direction:column; cursor:pointer;
+            position:relative;
+        }
+        .project-card:hover {
+            border-color:var(--border-strong);
+            box-shadow:var(--shadow-lg);
+            transform:translateY(-6px);
+        }
+        .project-image {
+            width:100%; aspect-ratio:16/10; background:var(--bg-alt);
+            overflow:hidden; position:relative; border-bottom:1px solid var(--border);
+        }
+        .project-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.22,.61,.36,1); }
+        .project-card:hover .project-image img { transform:scale(1.06); }
+        .project-image .placeholder {
+            width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+            color:var(--text-soft); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
+            background:linear-gradient(135deg,var(--bg-alt) 0%,var(--border) 100%);
+        }
+        .project-body { padding:1.9rem; display:flex; flex-direction:column; flex:1; }
+        .project-cat { font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:.9rem; }
+        .project-body h3 { font-size:1.4rem; margin-bottom:.7rem; font-weight:600; }
+        .project-body p { color:var(--text-muted); font-size:.9rem; line-height:1.75; flex:1; font-weight:300; margin-bottom:1.2rem; }
+        .project-view { font-size:.78rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:.4rem; transition:color .25s,gap .25s; font-weight:500; }
+        .project-card:hover .project-view { color:var(--gold); gap:.7rem; }
+
+        /* ============ TESTIMONIALS ============ */
+        .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; }
+        .testimonial {
+            background:var(--surface); border:1px solid var(--border);
+            padding:2.4rem; position:relative; transition:all .4s;
+        }
+        .testimonial:hover { border-color:var(--border-strong); box-shadow:var(--shadow-md); transform:translateY(-3px); }
+        .testimonial::before {
+            content:'"'; font-family:'Playfair Display',serif; font-size:4.5rem;
+            color:var(--gold); opacity:.22; position:absolute; top:.3rem; left:1.4rem;
+            line-height:1;
+        }
+        .testimonial blockquote {
+            font-size:.95rem; color:var(--text-muted); line-height:1.8;
+            font-weight:300; margin-bottom:1.5rem; position:relative; z-index:1; font-style:italic;
+        }
+        .testimonial-author { display:flex; flex-direction:column; gap:.15rem; border-top:1px solid var(--border); padding-top:1.2rem; }
+        .testimonial-author .name { font-size:.88rem; font-weight:600; color:var(--text); }
+        .testimonial-author .role { font-size:.73rem; color:var(--text-soft); letter-spacing:.06em; }
+
+        /* ============ CONTACT ============ */
+        .contact-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:5rem; }
+        .contact-info h3 { font-size:1.9rem; margin-bottom:1rem; }
+        .contact-info p { color:var(--text-muted); margin-bottom:2.5rem; font-weight:300; line-height:1.8; }
+        .contact-detail {
+            padding:1.3rem 0; border-top:1px solid var(--border);
+            display:flex; justify-content:space-between; align-items:center; gap:1rem;
+            transition:padding .3s;
+        }
+        .contact-detail:hover { padding-left:.5rem; }
+        .contact-detail .lbl { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-soft); font-weight:600; }
+        .contact-detail .val { font-size:.92rem; color:var(--text); text-align:right; }
+        .social-list { display:flex; gap:.6rem; margin-top:2rem; flex-wrap:wrap; }
+        .social-list a {
+            font-size:.76rem; color:var(--text-muted); text-decoration:none;
+            padding:.55rem 1.1rem; border:1px solid var(--border); transition:all .25s;
+            font-weight:500;
+        }
+        .social-list a:hover { color:var(--gold); border-color:var(--gold); transform:translateY(-2px); }
+        .form-group { margin-bottom:1.7rem; }
+        .form-group label {
+            display:block; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--text-soft); font-weight:600; margin-bottom:.55rem;
+        }
+        .form-group input, .form-group textarea {
+            width:100%; padding:.9rem 0; border:none;
+            border-bottom:1px solid var(--border-strong);
+            font-family:'Inter',sans-serif; font-size:.95rem;
+            background:transparent; color:var(--text); transition:border .25s;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline:none; border-bottom-color:var(--gold); }
+        .form-group textarea { resize:vertical; min-height:110px; }
+
+        /* ============ NOW BAR ============ */
+        .now-bar { border-top:1px solid var(--border); background:var(--bg-alt); padding:1.1rem 0; }
+        .now-inner { display:flex; gap:2.5rem; flex-wrap:wrap; align-items:center; font-size:.8rem; color:var(--text-muted); }
+        .now-item { display:inline-flex; align-items:center; gap:.6rem; white-space:nowrap; }
+        .now-item .now-label { font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-soft); font-weight:600; }
+        .now-item .now-value { color:var(--text); font-weight:500; }
+        .now-item .now-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+
+        /* ============ FOOTER ============ */
+        footer { border-top:1px solid var(--border); padding:3.5rem 0 2.5rem; }
+        .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; }
+        .footer-inner p { font-size:.82rem; color:var(--text-soft); font-weight:300; }
+        .footer-inner .meta { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-soft); }
+
+        /* ============ TOAST ============ */
+        .toast {
+            position:fixed; bottom:2rem; right:2rem;
+            background:var(--text); color:var(--bg);
+            padding:.95rem 1.7rem; font-size:.85rem; font-weight:500;
+            transform:translateY(150%);
+            transition:transform .45s cubic-bezier(.68,-.55,.265,1.55);
+            z-index:999; box-shadow:var(--shadow-lg); border-radius:3px;
+        }
+        .toast.show { transform:translateY(0); }
+
+        /* ============ BACK TO TOP ============ */
+        .back-to-top {
+            position:fixed; bottom:2rem; left:2rem;
+            width:46px; height:46px; background:var(--surface);
+            border:1px solid var(--border-strong); cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--text-muted); font-size:.9rem; z-index:90;
+            opacity:0; visibility:hidden; transition:all .35s;
+            border-radius:50%;
+        }
+        .back-to-top.visible { opacity:1; visibility:visible; }
+        .back-to-top:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-4px); box-shadow:var(--shadow-md); }
+
+        /* ============ MODAL ============ */
+        .modal-overlay {
+            position:fixed; inset:0; background:rgba(20,18,12,0.72);
+            backdrop-filter:blur(8px); z-index:500;
+            display:none; align-items:center; justify-content:center;
+            padding:1.5rem; opacity:0; transition:opacity .35s;
+        }
+        .modal-overlay.open { display:flex; opacity:1; }
+        .modal {
+            background:var(--surface); border:1px solid var(--border);
+            max-width:760px; width:100%; max-height:88vh; overflow-y:auto;
+            box-shadow:var(--shadow-lg); transform:translateY(24px) scale(.98);
+            transition:transform .4s cubic-bezier(.22,.61,.36,1);
+        }
+        .modal-overlay.open .modal { transform:translateY(0) scale(1); }
+        .modal-image { width:100%; aspect-ratio:16/9; background:var(--bg-alt); overflow:hidden; border-bottom:1px solid var(--border); }
+        .modal-image img { width:100%; height:100%; object-fit:cover; display:block; }
+        .modal-image .placeholder {
+            width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+            color:var(--text-soft); font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+            background:linear-gradient(135deg,var(--bg-alt),var(--border));
+        }
+        .modal-content { padding:2.8rem; }
+        .modal-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.4rem; gap:1rem; }
+        .modal-header .project-cat { margin-bottom:.5rem; }
+        .modal-header h2 { font-size:2.1rem; }
+        .modal-close {
+            background:none; border:1px solid var(--border-strong);
+            width:38px; height:38px; cursor:pointer; color:var(--text-muted);
+            display:flex; align-items:center; justify-content:center;
+            transition:all .25s; flex-shrink:0; font-size:1rem;
+        }
+        .modal-close:hover { border-color:var(--gold); color:var(--gold); transform:rotate(90deg); }
+        .modal-lead {
+            font-size:1rem; color:var(--text-muted); font-weight:300;
+            line-height:1.75; margin-bottom:2rem; padding-bottom:1.5rem;
+            border-bottom:1px solid var(--border);
+        }
+        .case-section { margin-bottom:1.9rem; }
+        .case-section h4 {
+            font-family:'Inter',sans-serif; font-size:.7rem; letter-spacing:.16em;
+            text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:.6rem;
+        }
+        .case-section p { font-size:.95rem; color:var(--text-muted); line-height:1.85; font-weight:300; }
+        .modal-footer { margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); display:flex; justify-content:flex-end; }
+
+        /* ============ REVEAL ============ */
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width:960px) {
+            .hero { grid-template-columns:1fr; gap:3rem; }
+            .hero-image-wrap { max-width:390px; margin:0 auto; width:100%; padding:1rem; }
+            .hero-image-caption { position:static; margin-top:1.5rem; display:inline-block; }
+            .hero h1 { font-size:3.2rem; }
+            .about-grid { grid-template-columns:1fr; gap:3rem; }
+            .about-aside { position:static; }
+            .contact-grid { grid-template-columns:1fr; gap:3rem; }
+            .service-card:not(:nth-child(3n)) { border-right:none; padding-right:0; }
+            .service-card:not(:first-child) { padding-left:0; }
+            .service-card { padding:2rem 0; }
+        }
+        @media (max-width:768px) {
+            .nav-links {
+                display:none; position:absolute; top:100%; left:0; right:0;
+                background:var(--bg); border-bottom:1px solid var(--border);
+                flex-direction:column; align-items:stretch;
+                padding:1.5rem 2rem; gap:1.2rem;
+                box-shadow:var(--shadow-md);
+            }
+            .nav-links.open { display:flex; }
+            .nav-links a { font-size:1rem; padding:.4rem 0; }
+            .menu-toggle { display:block; }
+            .hero h1 { font-size:2.6rem; }
+            .section-title { font-size:2.1rem; }
+            .section-subtitle { margin-bottom:2.5rem; }
+            .timeline-item { grid-template-columns:1fr; gap:.5rem; }
+            .projects-grid { grid-template-columns:1fr; }
+            .container { padding:0 1.5rem; }
+            section { padding:4rem 0; }
+            .modal-content { padding:1.9rem; }
+            .modal-header h2 { font-size:1.5rem; }
+            .back-to-top { bottom:1.5rem; left:1.5rem; }
+        }
+        @media (max-width:600px) {
+            .preloader-blob { width:90px; height:90px; margin-bottom:2rem; }
+            .preloader-welcome { font-size:1.4rem; }
+            .preloader-status { font-size:.72rem; }
+            .now-inner { gap:1.2rem; font-size:.75rem; }
+        }
+        @media (max-width:480px) {
+            .hero h1 { font-size:2.1rem; }
+            .hero-actions { flex-direction:column; align-items:stretch; }
+            .btn { justify-content:center; }
+            .footer-inner { flex-direction:column; align-items:flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-blob"></div>
+    <h1 class="preloader-welcome">Welcome to <em>my space</em></h1>
+    <div class="preloader-status">
+        <span class="preloader-typed" id="preloaderTyped"></span><span class="preloader-cursor"></span>
+    </div>
+    <div class="preloader-progress"></div>
+</div>
+
+<header>
+    <div class="container">
+        <nav>
+            <a class="logo" onclick="showPage('home')">
+                <div class="logo-mark" id="logoMark">U</div>
+                <div class="logo-text">
+                    <span class="main" id="logoMain">Unique Nation</span>
+                    <span class="sub" id="logoSub">Design & Code</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a data-page="home" class="active-nav" onclick="showPage('home')">Home</a></li>
+                <li><a data-page="about" onclick="showPage('about')">About</a></li>
+                <li><a data-page="projects" onclick="showPage('projects')">Work</a></li>
+                <li><a data-page="contact" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i><i class="fas fa-sun" style="display:none;"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HOME -->
+    <div id="page-home" class="page active">
+        <section>
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <span class="hero-badge" id="heroBadge">Web Designer & Developer</span>
+                        <h1 id="heroTitle">I design and build <em>digital products</em> that matter.</h1>
+                        <p id="heroIntro">I'm Unique Joseph Onyekachi — a developer and designer crafting thoughtful websites, applications, and interactive experiences with precision and intent.</p>
+                        <p class="typed-line">Currently focused on <span class="typed-text" id="typedText"></span></p>
+                        <div class="hero-status" id="heroStatus" style="display:none;">
+                            <span class="dot"></span><span id="heroStatusText"></span>
+                        </div>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" onclick="showPage('projects')">View selected work</a>
+                            <a class="btn btn-outline" id="cvButton" onclick="downloadCV()" style="display:none;">Download CV</a>
+                            <button class="btn-text" onclick="showPage('contact')">Get in touch <span class="arrow">→</span></button>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrap">
+                        <div class="hero-image" id="heroImageWrap"></div>
+                        <div class="hero-image-caption">
+                            <strong id="heroImageName">Unique Joseph</strong>
+                            <span id="heroImageRole">Designer & Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:6rem;">
+                    <div class="divider-label">
+                        <span class="num">01</span>
+                        <span class="label" id="servicesEyebrow">Disciplines</span>
+                        <span class="line"></span>
+                    </div>
+                    <h2 class="section-title" id="servicesTitle">What I do</h2>
+                    <p class="section-subtitle" id="servicesSubtitle">A focused practice spanning design, development, and interactive media.</p>
+                    <div class="services-grid" id="servicesGrid"></div>
+                </div>
+
+                <div style="margin-top:6rem;" id="testimonialsSection">
+                    <div class="divider-label">
+                        <span class="num">02</span>
+                        <span class="label">Kind Words</span>
+                        <span class="line"></span>
+                    </div>
+                    <h2 class="section-title" id="testimonialsTitle">What people say</h2>
+                    <p class="section-subtitle" id="testimonialsSubtitle">A few words from people I've worked with.</p>
+                    <div class="testimonials-grid" id="testimonialsGrid"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="page-about" class="page">
+        <section>
+            <div class="container">
+                <div class="divider-label">
+                    <span class="num">03</span>
+                    <span class="label">About</span>
+                    <span class="line"></span>
+                </div>
+                <h2 class="section-title" id="aboutTitle">A developer with an eye for design.</h2>
+                <p class="section-subtitle" id="aboutSubtitle">Turning ideas into considered, polished digital products.</p>
+                <div class="about-grid">
+                    <div class="about-text" id="aboutText"></div>
+                    <div class="about-aside"><div class="stats-list" id="aboutStats"></div></div>
+                </div>
+                <div class="timeline">
+                    <div class="divider-label">
+                        <span class="num">04</span>
+                        <span class="label">Experience</span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="timeline-list" id="timeline"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PROJECTS -->
+    <div id="page-projects" class="page">
+        <section>
+            <div class="container">
+                <div class="divider-label">
+                    <span class="num">05</span>
+                    <span class="label">Selected Work</span>
+                    <span class="line"></span>
+                </div>
+                <h2 class="section-title" id="projectsTitle">Projects</h2>
+                <p class="section-subtitle" id="projectsSubtitle">A selection of design, development, and interactive work.</p>
+                <div class="projects-grid" id="publicProjectsGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="page-contact" class="page">
+        <section>
+            <div class="container">
+                <div class="divider-label">
+                    <span class="num">06</span>
+                    <span class="label">Contact</span>
+                    <span class="line"></span>
+                </div>
+                <h2 class="section-title" id="contactTitle">Let's work together.</h2>
+                <p class="section-subtitle" id="contactSubtitle">I'm open to freelance work, collaborations, and thoughtful conversations.</p>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3 id="contactHeading">Get in touch</h3>
+                        <p id="contactText">The best way to reach me is by email. I'll respond within a couple of days.</p>
+                        <div id="contactDetails"></div>
+                        <div class="social-list" id="socialLinks"></div>
+                    </div>
+                    <div>
+                        <form onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="name">Your name</label>
+                                <input type="text" id="name" placeholder="Enter your name" required aria-label="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="you@example.com" required aria-label="Your email">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" placeholder="Tell me about your project or idea" required aria-label="Your message"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- NOW BAR -->
+<div class="now-bar" id="nowBar" style="display:none;">
+    <div class="container">
+        <div class="now-inner" id="nowInner"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <p id="footerText">© 2025 Unique Nation — Unique Joseph Onyekachi.</p>
+            <span class="meta">Designed & built with care</span>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="projectModal">
+    <div class="modal">
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span class="project-cat" id="modalCat"></span>
+                    <h2 id="modalTitle"></h2>
+                </div>
+                <button class="modal-close" onclick="closeProjectModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-lead" id="modalLead"></p>
+            <div id="modalCase"></div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeProjectModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastText">Done</span></div>
+
+<script>
+/* ============ PRELOADER ============ */
+(function() {
+    const preloader = document.getElementById('preloader');
+    const typedEl = document.getElementById('preloaderTyped');
+    if (!preloader) return;
+
+    const phrases = [
+        'Preparing your experience',
+        'Routing connections',
+        'Polishing the details',
+        'Almost there'
+    ];
+
+    let phraseIdx = 0, charIdx = 0, deleting = false, timer;
+
+    function tick() {
+        const cur = phrases[phraseIdx];
+        typedEl.textContent = deleting ? cur.substring(0, charIdx - 1) : cur.substring(0, charIdx + 1);
+        deleting ? charIdx-- : charIdx++;
+        let speed = deleting ? 30 : 55;
+        if (!deleting && charIdx === cur.length) { speed = 1400; deleting = true; }
+        else if (deleting && charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; speed = 250; }
+        timer = setTimeout(tick, speed);
+    }
+    tick();
+
+    const startTime = Date.now();
+    window.addEventListener('load', () => {
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 2800 - elapsed);
+        setTimeout(() => {
+            clearTimeout(timer);
+            preloader.classList.add('hidden');
+            setTimeout(() => { if (preloader.parentNode) preloader.parentNode.removeChild(preloader); }, 900);
+        }, remaining);
+    });
+})();
+
+/* ============ API LAYER ============ */
+const API = {
+    base: '/.netlify/functions',
+    async getProjects() { try { const r = await fetch(`${this.base}/projects`); if (r.ok) return await r.json(); } catch(e) {} return loadProjects(); },
+    async saveProjects(list) { try { await fetch(`${this.base}/projects`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(list) }); } catch(e) {} saveProjects(list); },
+    async getContent() { try { const r = await fetch(`${this.base}/content`); if (r.ok) return await r.json(); } catch(e) {} return loadContent(); },
+    async saveContent(c) { try { await fetch(`${this.base}/content`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(c) }); } catch(e) {} saveContent(c); },
+    async getMessages() { try { const r = await fetch(`${this.base}/messages`); if (r.ok) return await r.json(); } catch(e) {} return loadMessages(); },
+    async saveMessages(list) { try { await fetch(`${this.base}/messages`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(list) }); } catch(e) {} saveMessages(list); }
+};
+
+/* ============ DEFAULTS ============ */
+const DEFAULT_CONTENT = {
+    logoMark: 'U', logoMain: 'Unique Nation', logoSub: 'Design & Code',
+    heroBadge: 'Web Designer & Developer',
+    heroTitle: 'I design and build <em>digital products</em> that matter.',
+    heroIntro: "I'm Unique Joseph Onyekachi — a developer and designer crafting thoughtful websites, applications, and interactive experiences with precision and intent.",
+    heroImage: '', heroImageName: 'Unique Joseph', heroImageRole: 'Designer & Developer',
+    heroPhrases: ['Web Design', 'Application Development', 'Game Development', 'Brand Identity', 'UI/UX'],
+    heroStatus: 'Available for freelance projects',
+    cvUrl: '',
+    servicesEyebrow: 'Disciplines', servicesTitle: 'What I do',
+    servicesSubtitle: 'A focused practice spanning design, development, and interactive media.',
+    services: [
+        { title: 'Web Development', desc: 'Fast, accessible, well-engineered websites built with modern tooling — from marketing sites to full-stack applications.', tags: 'HTML, CSS, JavaScript, React, Node' },
+        { title: 'Web & UI Design', desc: 'Clean, considered interfaces with a strong typographic foundation. Every layout and interaction is designed with purpose.', tags: 'UI Design, UX, Figma, Prototyping' },
+        { title: 'Graphic Design', desc: 'Brand identities, editorial layouts, and visual systems that communicate clearly and hold up over time.', tags: 'Branding, Typography, Print' },
+        { title: 'Game Development', desc: 'Interactive experiences and small games built with an emphasis on feel, mechanics, and restrained aesthetics.', tags: 'Unity, Canvas, Game Design' },
+        { title: 'Application Development', desc: 'Cross-platform applications with clean architecture and interfaces that feel native on every device.', tags: 'Flutter, React Native, Firebase' },
+        { title: '3D & Visual Work', desc: 'Low-poly modelling, texturing, and rendering for games, products, and visual experiments.', tags: 'Blender, Low-poly, Rendering' }
+    ],
+    testimonialsTitle: 'What people say',
+    testimonialsSubtitle: "A few words from people I've worked with.",
+    testimonials: [
+        { name: 'Adaeze Okafor', role: 'Founder, Studio Meridian', quote: 'Unique delivered a site that exceeded our expectations — clean, fast, and genuinely thoughtful about our brand. Working with him was effortless.' },
+        { name: 'Marcus Chen', role: 'Product Lead, Loop Labs', quote: 'Rare to find a developer with this much design sensibility. The interface he built feels considered at every level.' }
+    ],
+    aboutTitle: 'A developer with an eye for design.',
+    aboutSubtitle: 'Turning ideas into considered, polished digital products.',
+    aboutParagraphs: [
+        "I'm <strong>Unique Joseph Onyekachi</strong>, a software developer and designer based in Nigeria. My work sits at the intersection of engineering and design — I care as much about how something feels as how it works.",
+        "Over the past few years I've built websites, applications, and interactive experiences for a range of projects. I approach each one the same way: understand the problem, reduce it to what matters, and execute with care.",
+        "When I'm not working, I'm usually studying typography, reading about product design, or experimenting with game engines and 3D tools."
+    ],
+    skills: ['Web Development', 'UI/UX Design', 'Frontend Engineering', 'Graphic Design', 'Game Development', 'App Development'],
+    stats: [
+        { number: '5+', label: 'Projects shipped' },
+        { number: '2+', label: 'Years of practice' },
+        { number: '100%', label: 'Commitment' }
+    ],
+    timeline: [
+        { date: '2024 — Present', title: 'Independent Designer & Developer', desc: 'Building websites, brand identities, and digital products for clients across a range of industries.' },
+        { date: '2023 — 2024', title: 'Interactive & Game Development', desc: 'Explored game design and interactive experiences — building browser-based games and prototypes.' },
+        { date: '2022 — 2023', title: 'Beginning of the Craft', desc: 'Started with web development and design, developing a strong foundation in frontend engineering and visual design.' }
+    ],
+    projectsTitle: 'Projects',
+    projectsSubtitle: 'A selection of design, development, and interactive work.',
+    contactTitle: "Let's work together.",
+    contactSubtitle: "I'm open to freelance work, collaborations, and thoughtful conversations.",
+    contactHeading: 'Get in touch',
+    contactText: "The best way to reach me is by email. I'll respond within a couple of days.",
+    contactEmail: 'unique.joseph@example.com',
+    contactLocation: 'Nigeria · Remote worldwide',
+    socials: [
+        { label: 'GitHub', url: '#' }, { label: 'LinkedIn', url: '#' }, { label: 'Dribbble', url: '#' }, { label: 'Twitter', url: '#' }
+    ],
+    footerText: '© 2025 Unique Nation — Unique Joseph Onyekachi.',
+    nowReading: 'Designing Data-Intensive Applications — Martin Kleppmann',
+    nowListening: 'Nils Frahm — All Melody',
+    nowBuilding: 'A small type-driven portfolio for a friend'
+};
+
+const DEFAULT_PROJECTS = [
+    { id: 1, title: 'Nova Portfolio', desc: 'A modern, responsive portfolio with a custom content management approach and a restrained typographic system.', tag: 'Web Design', image: '', alt: 'Nova Portfolio website preview', caseStudy: { problem: 'The client needed a portfolio that felt editorial rather than template-driven — something that could hold serious work without shouting.', role: 'Design and frontend development, end to end.', process: 'I started with a typographic audit, then built a layout system around a single serif face and generous whitespace. Iterated through three rounds with the client before final build.', outcome: 'A site that loads in under a second, works beautifully on mobile, and has been praised for its restraint.' } },
+    { id: 2, title: 'Astro Blaster', desc: 'An arcade-style space shooter built with HTML5 Canvas — complete with particle effects, sound, and leaderboards.', tag: 'Game Dev', image: '', alt: 'Astro Blaster game screenshot', caseStudy: { problem: 'I wanted to build a game that felt tight and responsive, not just technically functional.', role: 'Solo — design, code, art, sound.', process: 'Prototyped the core loop in a weekend, then spent two months refining controls, tuning difficulty curves, and adding juice.', outcome: 'A playable game that runs in any browser, with a local leaderboard and 60fps performance.' } },
+    { id: 3, title: 'Brand Identity Kit', desc: 'A complete visual identity for a startup: logo, colour system, typography, and social media templates.', tag: 'Graphic Design', image: '', alt: 'Brand identity kit display', caseStudy: { problem: 'A new startup needed a complete identity that could scale from app icon to billboard.', role: 'Visual identity design and brand guidelines.', process: 'Explored several directions, settled on a system built around a geometric mark and a two-typeface pairing. Delivered a full guideline PDF and asset library.', outcome: 'The client launched with a consistent visual language across all touchpoints.' } },
+    { id: 4, title: 'FitTrack App', desc: 'A cross-platform fitness tracking application with workout logging, statistics, and a clean interface.', tag: 'App Dev', image: '', alt: 'FitTrack mobile app screens', caseStudy: { problem: 'Existing fitness apps were either too complex or too limited. The goal was a middle ground: focused but complete.', role: 'Design and development of the MVP.', process: 'Started with user interviews, then built a design system in Figma before moving to Flutter for the build.', outcome: 'A working cross-platform app with workout logging, streaks, and clean progress charts.' } },
+    { id: 5, title: 'Mini Commerce', desc: 'An e-commerce front-end with cart functionality, product filtering, and a considered checkout flow.', tag: 'Web Dev', image: '', alt: 'Mini Commerce storefront', caseStudy: { problem: 'A small retailer needed an online storefront without the overhead of a full platform.', role: 'Frontend development and UI design.', process: 'Built a component-driven storefront with cart persistence, category filters, and a streamlined two-step checkout.', outcome: 'A fast storefront that the client could manage without technical knowledge.' } },
+    { id: 6, title: '3D Asset Collection', desc: 'A set of low-poly 3D models and textures created for game prototypes and visual experiments.', tag: '3D & Visual', image: '', alt: 'Low-poly 3D assets', caseStudy: { problem: 'Indie game prototypes often suffer from inconsistent art. I wanted a small, cohesive asset library.', role: 'Modelling, texturing, and rendering.', process: 'Modelled each asset in Blender with a shared palette and low-poly count, then rendered previews for a portfolio.', outcome: 'A library of 30+ assets used across several prototypes, with consistent visual language.' } }
+];
+
+/* ============ STORAGE ============ */
+function loadContent() {
+    const raw = localStorage.getItem('un-content');
+    if (!raw) { localStorage.setItem('un-content', JSON.stringify(DEFAULT_CONTENT)); return JSON.parse(JSON.stringify(DEFAULT_CONTENT)); }
+    try { return { ...DEFAULT_CONTENT, ...JSON.parse(raw) }; } catch { return JSON.parse(JSON.stringify(DEFAULT_CONTENT)); }
+}
+function saveContent(c) { localStorage.setItem('un-content', JSON.stringify(c)); }
+function loadProjects() {
+    const raw = localStorage.getItem('un-projects');
+    if (!raw) { localStorage.setItem('un-projects', JSON.stringify(DEFAULT_PROJECTS)); return JSON.parse(JSON.stringify(DEFAULT_PROJECTS)); }
+    return JSON.parse(raw);
+}
+function saveProjects(l) { localStorage.setItem('un-projects', JSON.stringify(l)); }
+function loadMessages() { const raw = localStorage.getItem('un-messages'); return raw ? JSON.parse(raw) : []; }
+function saveMessages(l) { localStorage.setItem('un-messages', JSON.stringify(l)); }
+function loadVisitors() { const raw = localStorage.getItem('un-visitors'); return raw ? JSON.parse(raw) : []; }
+function saveVisitors(l) { localStorage.setItem('un-visitors', JSON.stringify(l)); }
+function trackVisit(page) {
+    const v = loadVisitors();
+    v.unshift({ time: new Date().toLocaleString(), page, browser: navigator.userAgent.includes('Chrome') ? 'Chrome' : navigator.userAgent.includes('Firefox') ? 'Firefox' : navigator.userAgent.includes('Safari') ? 'Safari' : 'Other', isNew: true });
+    if (v.length > 50) v.length = 50;
+    saveVisitors(v);
+}
+function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+
+/* ============ RENDER ============ */
+async function renderSite() {
+    const c = await API.getContent();
+    const projects = await API.getProjects();
+
+    document.getElementById('logoMark').textContent = c.logoMark;
+    document.getElementById('logoMain').textContent = c.logoMain;
+    document.getElementById('logoSub').textContent = c.logoSub;
+    document.getElementById('heroBadge').textContent = c.heroBadge;
+    document.getElementById('heroTitle').innerHTML = c.heroTitle;
+    document.getElementById('heroIntro').innerHTML = c.heroIntro;
+    document.getElementById('heroImageName').textContent = c.heroImageName || 'Unique Joseph';
+    document.getElementById('heroImageRole').textContent = c.heroImageRole || 'Designer & Developer';
+    document.getElementById('servicesEyebrow').textContent = c.servicesEyebrow || 'Disciplines';
+    document.getElementById('servicesTitle').innerHTML = c.servicesTitle;
+    document.getElementById('servicesSubtitle').textContent = c.servicesSubtitle;
+    document.getElementById('aboutTitle').innerHTML = c.aboutTitle;
+    document.getElementById('aboutSubtitle').textContent = c.aboutSubtitle;
+    document.getElementById('projectsTitle').innerHTML = c.projectsTitle;
+    document.getElementById('projectsSubtitle').textContent = c.projectsSubtitle;
+    document.getElementById('contactTitle').innerHTML = c.contactTitle;
+    document.getElementById('contactSubtitle').textContent = c.contactSubtitle;
+    document.getElementById('contactHeading').textContent = c.contactHeading;
+    document.getElementById('contactText').textContent = c.contactText;
+    document.getElementById('footerText').innerHTML = c.footerText;
+
+    const heroWrap = document.getElementById('heroImageWrap');
+    if (c.heroImage && c.heroImage.trim()) {
+        heroWrap.innerHTML = `<img src="${c.heroImage}" alt="${esc(c.heroImageName || 'Profile photo')}" onerror="this.parentNode.innerHTML='<div class=&quot;placeholder&quot;>Image not found</div>'">`;
+    } else {
+        heroWrap.innerHTML = `<div class="placeholder">Your photo here</div>`;
+    }
+
+    const statusEl = document.getElementById('heroStatus');
+    if (c.heroStatus && c.heroStatus.trim()) {
+        statusEl.style.display = 'inline-flex';
+        document.getElementById('heroStatusText').textContent = c.heroStatus;
+    } else { statusEl.style.display = 'none'; }
+
+    const cvBtn = document.getElementById('cvButton');
+    if (c.cvUrl && c.cvUrl.trim()) cvBtn.style.display = 'inline-flex';
+    else cvBtn.style.display = 'none';
+
+    document.getElementById('servicesGrid').innerHTML = c.services.map((s, i) => `
+        <div class="service-card reveal">
+            <span class="service-num">0${i+1}</span>
+            <h3>${esc(s.title)}</h3>
+            <p>${esc(s.desc)}</p>
+            <div class="service-tags">${(s.tags||'').split(',').map(t => `<span>${esc(t.trim())}</span>`).join('')}</div>
+        </div>
+    `).join('');
+
+    const tSection = document.getElementById('testimonialsSection');
+    if (c.testimonials && c.testimonials.length) {
+        tSection.style.display = 'block';
+        document.getElementById('testimonialsTitle').textContent = c.testimonialsTitle;
+        document.getElementById('testimonialsSubtitle').textContent = c.testimonialsSubtitle;
+        document.getElementById('testimonialsGrid').innerHTML = c.testimonials.map(t => `
+            <div class="testimonial reveal">
+                <blockquote>${esc(t.quote)}</blockquote>
+                <div class="testimonial-author">
+                    <span class="name">${esc(t.name)}</span>
+                    <span class="role">${esc(t.role)}</span>
+                </div>
+            </div>
+        `).join('');
+    } else { tSection.style.display = 'none'; }
+
+    document.getElementById('aboutText').innerHTML = c.aboutParagraphs.map(p => `<p>${p}</p>`).join('') +
+        `<div class="skills">${(c.skills||[]).map(s => `<span class="skill-tag">${esc(s)}</span>`).join('')}</div>`;
+    document.getElementById('aboutStats').innerHTML = c.stats.map(s => `<div class="stat-row"><span class="num">${esc(s.number)}</span><span class="lbl">${esc(s.label)}</span></div>`).join('');
+    document.getElementById('timeline').innerHTML = c.timeline.map(t => `<div class="timeline-item"><div class="date">${esc(t.date)}</div><div><h4>${esc(t.title)}</h4><p>${esc(t.desc)}</p></div></div>`).join('');
+
+    document.getElementById('contactDetails').innerHTML = `
+        <div class="contact-detail"><span class="lbl">Email</span><span class="val">${esc(c.contactEmail)}</span></div>
+        <div class="contact-detail"><span class="lbl">Location</span><span class="val">${esc(c.contactLocation)}</span></div>
+    `;
+    document.getElementById('socialLinks').innerHTML = (c.socials||[]).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('');
+
+    // Now bar
+    const nowBar = document.getElementById('nowBar');
+    const nowInner = document.getElementById('nowInner');
+    const nowItems = [];
+    if (c.nowReading && c.nowReading.trim()) nowItems.push({ label: 'Reading', value: c.nowReading });
+    if (c.nowListening && c.nowListening.trim()) nowItems.push({ label: 'Listening', value: c.nowListening });
+    if (c.nowBuilding && c.nowBuilding.trim()) nowItems.push({ label: 'Building', value: c.nowBuilding });
+    if (nowItems.length) {
+        nowInner.innerHTML = nowItems.map(i => `
+            <span class="now-item"><span class="now-dot"></span><span class="now-label">${esc(i.label)}</span><span class="now-value">${esc(i.value)}</span></span>
+        `).join('');
+        nowBar.style.display = 'block';
+    } else { nowBar.style.display = 'none'; }
+
+    renderProjects(projects);
+    setTimeout(initReveal, 60);
+}
+
+function renderProjects(projects) {
+    if (!projects) projects = loadProjects();
+    document.getElementById('publicProjectsGrid').innerHTML = projects.map((p, idx) => `
+        <article class="project-card reveal" onclick="openProjectModal(${idx})">
+            <div class="project-image">${p.image && p.image.trim() ? `<img src="${p.image}" alt="${esc(p.alt || p.title)}" onerror="this.parentNode.innerHTML='<div class=&quot;placeholder&quot;>Image not found</div>'">` : `<div class="placeholder">Project image</div>`}</div>
+            <div class="project-body">
+                <span class="project-cat">${esc(p.tag)}</span>
+                <h3>${esc(p.title)}</h3>
+                <p>${esc(p.desc)}</p>
+                <span class="project-view">View case study <span>→</span></span>
+            </div>
+        </article>
+    `).join('');
+    setTimeout(initReveal, 60);
+}
+
+/* ============ MODAL ============ */
+async function openProjectModal(idx) {
+    const projects = await API.getProjects();
+    const p = projects[idx];
+    if (!p) return;
+    document.getElementById('modalImage').innerHTML = p.image && p.image.trim()
+        ? `<img src="${p.image}" alt="${esc(p.alt || p.title)}" onerror="this.parentNode.innerHTML='<div class=&quot;placeholder&quot;>Image not found</div>'">`
+        : `<div class="placeholder">Project image</div>`;
+    document.getElementById('modalCat').textContent = p.tag;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalLead').textContent = p.desc;
+    const cs = p.caseStudy || {};
+    const sections = [
+        cs.problem ? `<div class="case-section"><h4>The Problem</h4><p>${esc(cs.problem)}</p></div>` : '',
+        cs.role ? `<div class="case-section"><h4>My Role</h4><p>${esc(cs.role)}</p></div>` : '',
+        cs.process ? `<div class="case-section"><h4>Process</h4><p>${esc(cs.process)}</p></div>` : '',
+        cs.outcome ? `<div class="case-section"><h4>Outcome</h4><p>${esc(cs.outcome)}</p></div>` : ''
+    ].join('');
+    document.getElementById('modalCase').innerHTML = sections || '<p style="color:var(--text-soft);font-size:.9rem;">No case study details yet.</p>';
+    document.getElementById('projectModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeProjectModal() {
+    document.getElementById('projectModal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+document.getElementById('projectModal').addEventListener('click', e => { if (e.target.id === 'projectModal') closeProjectModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProjectModal(); });
+
+/* ============ CV ============ */
+function downloadCV() {
+    const c = loadContent();
+    if (!c.cvUrl || !c.cvUrl.trim()) { showToast('No CV uploaded yet'); return; }
+    if (c.cvUrl.startsWith('data:')) {
+        const a = document.createElement('a');
+        a.href = c.cvUrl; a.download = 'Unique-Joseph-Onyekachi-CV.pdf'; a.click();
+    } else { window.open(c.cvUrl, '_blank'); }
+}
+
+/* ============ THEME ============ */
+const themeToggle = document.getElementById('themeToggle');
+const moon = themeToggle.querySelector('.fa-moon');
+const sun = themeToggle.querySelector('.fa-sun');
+function applyTheme() {
+    if ((localStorage.getItem('un-theme') || 'light') === 'dark') {
+        document.body.classList.add('dark'); moon.style.display='none'; sun.style.display='block';
+    } else {
+        document.body.classList.remove('dark'); moon.style.display='block'; sun.style.display='none';
+    }
+}
+applyTheme();
+themeToggle.addEventListener('click', () => {
+    localStorage.setItem('un-theme', document.body.classList.contains('dark') ? 'light' : 'dark');
+    applyTheme();
+});
+
+/* ============ NAV ============ */
+const pages = { home: document.getElementById('page-home'), about: document.getElementById('page-about'), projects: document.getElementById('page-projects'), contact: document.getElementById('page-contact') };
+const navLinks = document.querySelectorAll('.nav-links a[data-page]');
+const navMenu = document.getElementById('navLinks');
+const menuToggle = document.getElementById('menuToggle');
+
+function showPage(pageId) {
+    Object.values(pages).forEach(p => p.classList.remove('active'));
+    if (pages[pageId]) pages[pageId].classList.add('active');
+    navLinks.forEach(l => l.classList.toggle('active-nav', l.dataset.page === pageId));
+    navMenu.classList.remove('open');
+    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    if (pageId === 'home') startTyping();
+    if (pageId === 'projects') renderProjects();
+    trackVisit(pageId);
+    setTimeout(initReveal, 60);
+    history.replaceState(null, '', '#' + pageId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.showPage = showPage;
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+    menuToggle.innerHTML = navMenu.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+
+/* ============ TYPING ============ */
+const typedEl = document.getElementById('typedText');
+let phraseIdx = 0, charIdx = 0, deleting = false, typingTimer;
+function getPhrases() { const p = loadContent().heroPhrases; return p && p.length ? p : ['Web Design']; }
+function typeEffect() {
+    if (!typedEl) return;
+    const phrases = getPhrases();
+    const cur = phrases[phraseIdx % phrases.length];
+    typedEl.textContent = deleting ? cur.substring(0, charIdx - 1) : cur.substring(0, charIdx + 1);
+    deleting ? charIdx-- : charIdx++;
+    let speed = deleting ? 40 : 80;
+    if (!deleting && charIdx === cur.length) { speed = 1800; deleting = true; }
+    else if (deleting && charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; speed = 400; }
+    typingTimer = setTimeout(typeEffect, speed);
+}
+function startTyping() {
+    clearTimeout(typingTimer);
+    if (typedEl) typedEl.textContent = '';
+    phraseIdx = 0; charIdx = 0; deleting = false;
+    typeEffect();
+}
+
+/* ============ REVEAL ============ */
+let revealObs;
+function initReveal() {
+    if (revealObs) revealObs.disconnect();
+    revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.page.active .reveal').forEach(el => { el.classList.remove('visible'); revealObs.observe(el); });
+}
+
+/* ============ CONTACT ============ */
+async function handleContactSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) return;
+    const msgs = await API.getMessages();
+    msgs.unshift({ name, email, message, date: new Date().toLocaleString(), read: false });
+    await API.saveMessages(msgs);
+    e.target.reset();
+    showToast('Message sent — thank you.');
+}
+
+/* ============ TOAST ============ */
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ============ BACK TO TOP ============ */
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 600);
+});
+
+/* ============ INIT ============ */
+window.addEventListener('DOMContentLoaded', async () => {
+    await renderSite();
+    startTyping();
+    const hash = window.location.hash.replace('#', '');
+    if (hash && pages[hash]) showPage(hash); else trackVisit('home');
+});
+window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && pages[hash]) showPage(hash);
+});
+window.addEventListener('storage', e => {
+    if (e.key === 'un-content' || e.key === 'un-projects') renderSite();
+});
+</script>
+</body>
+</html>
